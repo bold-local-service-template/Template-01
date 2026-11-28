@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ArrowUp, ArrowUpRight, Phone } from 'lucide-react';
-import { RSMLogo } from './components/RSMLogo';
+import { BrandLogo } from './components/BrandLogo';
 import { Navbar } from './components/Navbar';
 import { AboutUsSection } from './components/AboutUsSection';
 import { EmergencyBand } from './components/EmergencyBand';
@@ -18,118 +18,69 @@ import { MapSection } from './components/MapSection';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { ServiceTicker } from './components/ServiceTicker';
 import { VoiceExpertWidget } from './components/VoiceExpertWidget';
+import { DebugPanel } from './components/DebugPanel';
 import { AnimatedHeading, Eyebrow, SiteImage } from './components/ui/SectionHeading';
+import { DEFAULT_SITE_CONFIG, type SiteConfig } from './siteConfig';
+import { SiteConfigProvider } from './context/SiteConfigContext';
+import {
+  applyIncomingConfig,
+  buildMailtoHref,
+  buildTelHref,
+  detectHostedTarget,
+  fetchHostedPreview,
+  type RejectedField,
+} from './lib/ohConfig';
+import { applyThemeColors } from './lib/theme';
 
-interface FAQItem {
-  id: number;
-  question: string;
-  answer: string;
-}
-
-const FAQ_ITEMS: FAQItem[] = [
-  {
-    id: 1,
-    question: 'How quickly can you respond to an emergency?',
-    answer:
-      'We cover emergencies on a 24/7 basis. Call 087 099 1415 or 087 603 1075 and we will get help to you as fast as we can.',
-  },
-  {
-    id: 2,
-    question: 'Which areas do you cover?',
-    answer:
-      'We are based in Clongall, Edenderry, Co. Offaly, work across the Midlands and cover areas nationwide [CONFIRM COVERAGE].',
-  },
-  {
-    id: 3,
-    question: 'Do you install heat pumps?',
-    answer:
-      'Yes. Heat pump installation and retrofit are part of our renewable energy work for new builds and existing homes.',
-  },
-  {
-    id: 4,
-    question: 'What does a free quotation involve?',
-    answer:
-      'Send us your details through the quote form or call us, and we will come back to you with a clear quotation [CONFIRM PROCESS].',
-  },
-  {
-    id: 5,
-    question: 'Do you handle full bathroom renovations?',
-    answer:
-      'Yes. That includes strip-out, waste removal, tiling, wiring and fitting, with a trusted team of trades and sanitaryware supplied to suit you.',
-  },
+const PROCESS_PALETTES = [
+  { bg: '#f3f0ff', color: '#c58be8' },
+  { bg: '#e8f6ff', color: '#3cc3ff' },
+  { bg: '#fff3e4', color: '#ff8c3a' },
 ];
 
-const PROCESS_CARDS = [
-  {
-    num: 1,
-    bg: '#f3f0ff',
-    color: '#c58be8',
-    titleLine1: 'Survey &',
-    titleLine2: 'Assessment',
-    desc: 'On-site inspection and diagnostics so we understand the system properly before quoting.',
-    img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=600&q=80',
-    alt: 'Plumber inspecting pipework and diagnostics',
-    dataImg: 'plumber inspecting pipework and checking for leaks with a thermal camera',
-    dataKw: 'leak detection thermal camera plumber',
-  },
-  {
-    num: 2,
-    bg: '#e8f6ff',
-    color: '#3cc3ff',
-    titleLine1: 'Clear Quote',
-    titleLine2: '& Plan',
-    desc: 'Straightforward scope, quality products at a fair price, scheduled to suit your timeframe.',
-    img: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=600&q=80',
-    alt: 'Tradesman going through a written quote on clipboard',
-    dataImg: 'tradesman going through a written quote on a clipboard with a homeowner',
-    dataKw: 'contractor quote clipboard homeowner',
-  },
-  {
-    num: 3,
-    bg: '#fff3e4',
-    color: '#ff8c3a',
-    titleLine1: 'Professional',
-    titleLine2: 'Installation',
-    desc: 'Neat workmanship from start to finish, tested thoroughly and left clean and tidy.',
-    img: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&fit=crop&w=600&q=80',
-    alt: 'Plumber installing underfloor heating manifold and pipes',
-    dataImg: 'plumber installing an underfloor heating manifold',
-    dataKw: 'underfloor heating manifold installation',
-  },
-];
+function getHeroTitleStyle(title: string): React.CSSProperties {
+  const trimmed = title.trim();
+  const len = trimmed.length;
+  const maxWordLen = trimmed.split(/\s+/).reduce((max, w) => Math.max(max, w.length), 0);
 
-function animateCountUp(el: HTMLElement) {
-  const target = parseInt(el.dataset.count || '0', 10);
-  if (!target || el.dataset.counted === 'true') return;
-  el.dataset.counted = 'true';
+  let desktopVw = 13.8;
+  let desktopMax = 220;
+  let desktopMin = 52;
 
-  const padLen = parseInt(el.dataset.pad || '0', 10);
-  const suffix = el.dataset.suffix || '';
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReduced) {
-    el.textContent = String(target).padStart(padLen, '0') + suffix;
-    return;
+  if (len > 34) {
+    desktopVw = 6.1;
+    desktopMax = 88;
+    desktopMin = 34;
+  } else if (len > 24) {
+    desktopVw = 7.4;
+    desktopMax = 108;
+    desktopMin = 38;
+  } else if (len > 15) {
+    desktopVw = 9.4;
+    desktopMax = 142;
+    desktopMin = 44;
+  } else if (len > 10) {
+    desktopVw = 11.4;
+    desktopMax = 178;
+    desktopMin = 48;
   }
 
-  const duration = 700;
-  const start = performance.now();
+  if (maxWordLen > 14) {
+    desktopVw = Math.min(desktopVw, 7.2);
+    desktopMax = Math.min(desktopMax, 108);
+  }
 
-  const step = (now: number) => {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    const current = Math.max(1, Math.round(eased * target));
-    el.textContent = String(current).padStart(padLen, '0') + suffix;
-    if (t < 1) {
-      window.requestAnimationFrame(step);
-    } else {
-      el.textContent = String(target).padStart(padLen, '0') + suffix;
-    }
+  return {
+    fontSize: `clamp(${desktopMin}px, ${desktopVw}vw, ${desktopMax}px)`,
+    maxWidth: '92%',
+    whiteSpace: 'normal',
+    display: '-webkit-box',
+    WebkitLineClamp: 3,
+    WebkitBoxOrient: 'vertical',
+    overflow: 'hidden',
+    lineHeight: 0.94,
+    overflowWrap: 'break-word',
   };
-
-  window.requestAnimationFrame(step);
 }
 
 function getRouteFromHash(): 'home' | 'our-works' {
@@ -137,10 +88,138 @@ function getRouteFromHash(): 'home' | 'our-works' {
   return window.location.hash.startsWith('#/our-works') ? 'our-works' : 'home';
 }
 
+function updateMetaTag(selector: string, content: string) {
+  const el = document.querySelector<HTMLMetaElement>(selector);
+  if (el && content) {
+    el.setAttribute('content', content);
+  }
+}
+
 export default function App() {
+  const initialTarget = useMemo(() => detectHostedTarget(), []);
+  const isDebugMode = useMemo(() => {
+    if (typeof window === 'undefined') return false;
+    return new URLSearchParams(window.location.search).get('debug') === '1';
+  }, []);
+
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
+  const [hostedStatus, setHostedStatus] = useState<'standard' | 'loading' | 'ok' | 'expired' | 'invalid'>(() => {
+    if (initialTarget.type === 'invalid') return 'invalid';
+    if (initialTarget.type === 'slug' || initialTarget.type === 'token') return 'loading';
+    return 'standard';
+  });
+
+  const [debugState, setDebugState] = useState<{
+    lastMessageAt: string | null;
+    applied: string[];
+    rejected: RejectedField[];
+  }>({
+    lastMessageAt: null,
+    applied: [],
+    rejected: [],
+  });
+
   const [route, setRoute] = useState<'home' | 'our-works'>(getRouteFromHash);
-  const [openFaq, setOpenFaq] = useState<number | null>(1);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const savedHomeScrollRef = useRef<number>(0);
+
+  // Apply CSS theme variables immediately whenever primary color changes
+  useEffect(() => {
+    applyThemeColors(siteConfig.theme.colors.primary);
+  }, [siteConfig.theme.colors.primary]);
+
+  // Sync document title & meta description dynamically
+  useEffect(() => {
+    const title = siteConfig.details.businessName.trim() || 'Business Website';
+    const desc =
+      siteConfig.details.hero.description.trim() ||
+      'Reliable service and quality workmanship.';
+    document.title = title;
+    updateMetaTag('meta[name="description"]', desc);
+    updateMetaTag('meta[property="og:title"]', title);
+    updateMetaTag('meta[property="og:description"]', desc);
+  }, [siteConfig.details.businessName, siteConfig.details.hero.description]);
+
+  // Hosted mode Supabase preview loader
+  useEffect(() => {
+    if (initialTarget.type !== 'slug' && initialTarget.type !== 'token') return;
+    let cancelled = false;
+
+    fetchHostedPreview(initialTarget).then((res) => {
+      if (cancelled) return;
+      if (res.status === 'ok') {
+        const appliedResult = applyIncomingConfig(res.config, DEFAULT_SITE_CONFIG);
+        setSiteConfig(appliedResult.config);
+        setHostedStatus('ok');
+      } else if (res.status === 'expired') {
+        setHostedStatus('expired');
+      } else {
+        setHostedStatus('invalid');
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialTarget]);
+
+  // Open Hours postMessage receiver (single message listener)
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.source !== window.parent) return;
+      const data = event.data;
+      if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+      if (data.type !== 'OH_CONFIG' || data.version !== 1) return;
+
+      let rawPayload: unknown = (data as { config?: unknown }).config;
+      if (rawPayload === undefined) {
+        const rest: Record<string, unknown> = {};
+        for (const [k, v] of Object.entries(data as Record<string, unknown>)) {
+          if (k !== 'type' && k !== 'version') {
+            rest[k] = v;
+          }
+        }
+        rawPayload = rest;
+      }
+
+      setSiteConfig((prevConfig) => {
+        const result = applyIncomingConfig(rawPayload, prevConfig);
+        setDebugState({
+          lastMessageAt: new Date().toLocaleTimeString(),
+          applied: result.applied,
+          rejected: result.rejected,
+        });
+
+        try {
+          window.parent.postMessage(
+            {
+              type: 'OH_APPLIED',
+              version: 1,
+              applied: result.applied,
+              rejected: result.rejected,
+            },
+            '*'
+          );
+        } catch {
+          // Ignore postMessage failure in restricted frames
+        }
+
+        return result.config;
+      });
+    };
+
+    window.addEventListener('message', handleMessage);
+
+    try {
+      window.parent.postMessage({ type: 'OH_READY', version: 1 }, '*');
+    } catch {
+      // Ignore
+    }
+
+    return () => {
+      window.removeEventListener('message', handleMessage);
+    };
+  }, []);
 
   const runViewTransition = useCallback((update: () => void, afterDomUpdate?: () => void) => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -163,7 +242,7 @@ export default function App() {
       savedHomeScrollRef.current = window.scrollY || window.pageYOffset;
     }
     if (window.location.hash !== '#/our-works') {
-      window.history.pushState({ rsmRoute: 'our-works' }, '', '#/our-works');
+      window.history.pushState({ ohRoute: 'our-works' }, '', '#/our-works');
     }
     runViewTransition(
       () => {
@@ -181,7 +260,7 @@ export default function App() {
         targetHash && targetHash.startsWith('#') && !targetHash.startsWith('#/')
           ? targetHash
           : window.location.pathname + window.location.search;
-      window.history.pushState({ rsmRoute: 'home' }, '', nextUrl);
+      window.history.pushState({ ohRoute: 'home' }, '', nextUrl);
       runViewTransition(
         () => {
           setRoute('home');
@@ -205,7 +284,6 @@ export default function App() {
     [runViewTransition]
   );
 
-  // Sync browser back / forward button across #/our-works <-> home
   useEffect(() => {
     const onHashOrPop = () => {
       const next = getRouteFromHash();
@@ -240,9 +318,10 @@ export default function App() {
     };
   }, [route, runViewTransition]);
 
-  // IntersectionObserver for section reveals & count-ups (unobserve after triggering)
   useEffect(() => {
-    if (route !== 'home') return;
+    if (route !== 'home' || hostedStatus === 'loading' || hostedStatus === 'expired' || hostedStatus === 'invalid') {
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -250,7 +329,6 @@ export default function App() {
           if (entry.isIntersecting) {
             const target = entry.target as HTMLElement;
             target.classList.add('sh');
-            target.querySelectorAll<HTMLElement>('[data-count]').forEach(animateCountUp);
             observer.unobserve(target);
           }
         });
@@ -262,11 +340,12 @@ export default function App() {
     elements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [route]);
+  }, [route, hostedStatus, siteConfig]);
 
-  // IntersectionObserver for Our Process scroll storytelling steps (desktop, zero React state)
   useEffect(() => {
-    if (route !== 'home') return;
+    if (route !== 'home' || hostedStatus === 'loading' || hostedStatus === 'expired' || hostedStatus === 'invalid') {
+      return;
+    }
 
     const stepCards = Array.from(
       document.querySelectorAll<HTMLElement>('#process [data-process-step]')
@@ -301,9 +380,8 @@ export default function App() {
 
     stepCards.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [route]);
+  }, [route, hostedStatus, siteConfig.details.process.cards]);
 
-  // Single rAF-throttled delegated pointermove listener for card spotlight & magnetic pills (desktop pointer:fine only)
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -372,7 +450,6 @@ export default function App() {
     };
   }, []);
 
-  // Single shared rAF-throttled passive scroll handler across the entire app
   useEffect(() => {
     const RING_CIRCUMFERENCE = 2 * Math.PI * 22;
     let rafId: number | null = null;
@@ -404,7 +481,6 @@ export default function App() {
         navProgressEl.style.transform = `scaleX(${docProgress})`;
       }
 
-      // Scroll-spy active link on homepage (viewport-relative to handle position:relative wrappers cleanly)
       if (route === 'home') {
         const spyLinks = document.querySelectorAll<HTMLAnchorElement>(
           '#main-navbar .links a[data-nav-spy]'
@@ -430,7 +506,6 @@ export default function App() {
           }
         }
 
-        // Our Process vertical progress line
         const procSec = document.getElementById('process');
         const procProgressBar = document.getElementById('proc-story-progress');
         if (procSec && procProgressBar) {
@@ -446,7 +521,6 @@ export default function App() {
           .forEach((a) => a.classList.remove('active'));
       }
 
-      // Floating Back To Top button + SVG ring
       const showBackTop = scrollY > (route === 'our-works' ? 320 : heroThreshold);
       const backToTopBtn = document.getElementById('back-to-top-btn');
       if (backToTopBtn && showBackTop !== lastTopVisible) {
@@ -460,7 +534,6 @@ export default function App() {
         backToTopRing.style.strokeDashoffset = offset.toFixed(2);
       }
 
-      // Floating desktop Call pill after one screen of scroll
       const callPill = document.getElementById('floating-call-pill');
       if (callPill && pastOneScreen !== lastCallVisible) {
         lastCallVisible = pastOneScreen;
@@ -483,10 +556,10 @@ export default function App() {
       window.removeEventListener('resize', onScrollOrResize);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
-  }, [route]);
+  }, [route, hostedStatus]);
 
-  const toggleFaq = (id: number) => {
-    setOpenFaq((prev) => (prev === id ? null : id));
+  const toggleFaq = (idx: number) => {
+    setOpenFaq((prev) => (prev === idx ? null : idx));
   };
 
   const scrollToTop = () => {
@@ -494,551 +567,592 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
+  if (hostedStatus === 'loading') {
+    return <div className="min-h-screen bg-white" aria-busy="true" />;
+  }
+
+  if (hostedStatus === 'expired') {
+    return (
+      <div className="oh-hosted-state">
+        <div className="oh-hosted-card">
+          <h1>Preview Expired</h1>
+          <p>This website preview link has expired.</p>
+          <a
+            href="https://openhoursstudio.digital"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pill"
+          >
+            Visit Open Hours Studio
+          </a>
+        </div>
+      </div>
+    );
+  }
+
+  if (hostedStatus === 'invalid') {
+    return (
+      <div className="oh-hosted-state">
+        <div className="oh-hosted-card">
+          <h1>Link Not Found</h1>
+          <p>This link is not valid.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const { details } = siteConfig;
+  const heroTitle = details.hero.title.trim() || details.businessName.trim();
+  const headerPhone = details.header.phoneNumber.trim();
+  const headerTel = buildTelHref(details.header.phoneLink, headerPhone);
+
+  const builtStats = details.builtToLast.stats
+    .filter((s) => s.value.trim() || s.label.trim())
+    .slice(0, 3);
+
+  const whatServices = details.whatWeDo.services.map((s) => s.trim()).filter(Boolean);
+  const highlightServiceIdx = whatServices.length >= 4 ? 3 : Math.floor(whatServices.length / 2);
+
+  const processCards = details.process.cards
+    .filter((c) => c.title.trim() || c.description.trim())
+    .slice(0, 3);
+
+  const faqItems = details.faq.items.filter((f) => f.question.trim() || f.answer.trim());
+  const faqWords = details.faq.heading.trim().split(/\s+/).filter(Boolean);
+  const faqHighlight = faqWords[faqWords.length - 1] || '';
+
+  const closingHighlight = details.footer.closingHighlight.trim() || 'services';
+  const closingWords = closingHighlight.split(/\s+/).filter(Boolean);
+
+  const footerPhone = details.footer.contactPhone.trim() || headerPhone;
+  const footerPhoneHref = buildTelHref(undefined, footerPhone);
+  const footerEmail = details.footer.contactEmail.trim();
+  const footerEmailHref = buildMailtoHref(footerEmail);
+
   return (
-    <div className="min-h-screen bg-white text-[#141414] antialiased">
-      {/* SKIP TO CONTENT */}
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
+    <SiteConfigProvider config={siteConfig}>
+      <div className="min-h-screen bg-white text-[#141414] antialiased">
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
 
-      {/* FLOATING NAVBAR */}
-      <Navbar
-        currentRoute={route}
-        onOpenOurWorks={openOurWorks}
-        onNavigateHome={navigateHome}
-      />
+        <Navbar
+          currentRoute={route}
+          onOpenOurWorks={openOurWorks}
+          onNavigateHome={navigateHome}
+        />
 
-      {route === 'our-works' ? (
-        <main id="main-content" className="route-page-fade">
-          <OurWorksPage onBackHome={navigateHome} />
-        </main>
-      ) : (
-        <main id="main-content" className="route-page-fade">
-          {/* HERO SECTION */}
-          <header className="hero" id="home">
-            <div className="tag">
-              Keeping your home warm, safe and running smoothly, from boilers and heat pumps to
-              leaks and bathrooms. Over 10 years of experience, 24/7 emergency cover.
-              <br />
-              <a className="pill" href="#services" data-magnetic="true">
-                Explore our services{' '}
-                <i>
-                  <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
-                </i>
-              </a>
-            </div>
-
-            {/* Real verified photo: Heating engineer servicing wall-hung boiler */}
-            <div
-              className="ph photo"
-              data-img="heating engineer in work clothes fitting or servicing a wall-hung boiler, close-up, natural light"
-              data-kw="heating engineer boiler installation"
-            >
-              <SiteImage
-                src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1200&q=80"
-                alt="Heating engineer fitting and servicing boiler"
-                width={1200}
-                height={1500}
-                loading="eager"
-              />
-            </div>
-
-            <h1 className="an">
-              <span className="hero-title-line">RSM Plumbing</span>
-            </h1>
-
-            <a className="badge tabular-nums" href="tel:+353870991415">
-              087 099 1415{' '}
-              <i>
-                <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
-              </i>
-            </a>
-          </header>
-
-          {/* TRUST TICKER UNDER HERO */}
-          <ServiceTicker />
-
-          {/* 1) ABOUT US */}
-          <AboutUsSection />
-
-          <div className="section-divider" aria-hidden="true" />
-
-          {/* BUILT TO LAST */}
-          <section className="wrap about rv cv-section" id="built-to-last">
-            <div className="about-head">
-              <Eyebrow label="Craftsmanship" />
-              <AnimatedHeading
-                lines={[['Built', 'to'], ['last.']]}
-                highlightWord="last."
-                sectionNum="02"
-              />
-            </div>
-
-            {/* Main Photo: Plumber installing radiator / pipework (clip-path reveal) */}
-            <div
-              className="ph main clip-reveal-left"
-              data-img="plumber installing a radiator or pipework in a home"
-              data-kw="plumber installing radiator"
-            >
-              <SiteImage
-                src="https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=800&q=80"
-                alt="Copper heating pipes and pipework in a home"
-                width={800}
-                height={1000}
-                loading="lazy"
-              />
-            </div>
-
-            {/* Small Photo: Air source heat pump outdoor unit */}
-            <div
-              className="ph sm"
-              data-img="air source heat pump outdoor unit on a house exterior"
-              data-kw="air source heat pump house"
-            >
-              <SiteImage
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80"
-                alt="Air source heat pump outdoor unit on a house exterior"
-                width={600}
-                height={420}
-                loading="lazy"
-              />
-            </div>
-
-            <p className="txt">
-              From emergency leaks to full heat pump and bathroom installations, we deliver plumbing
-              and heating work built to perform, backed by a team that shows up and stands behind the
-              work.
-            </p>
-
-            <div className="stat s1">
-              <b className="tabular-nums" data-count="10" data-suffix="+">
-                10+
-              </b>
-              <small>Years of Experience</small>
-            </div>
-            <div className="stat s2">
-              {/* DUMMY NUMBER: replace with real data before launch */}
-              <b className="tabular-nums" data-dummy="true" data-count="350" data-suffix="+">
-                350+
-              </b>
-              <small>Projects Completed</small>
-            </div>
-            <div className="stat s3">
-              <b className="tabular-nums">24/7</b>
-              <small>Emergency Cover</small>
-            </div>
-          </section>
-
-          {/* WHAT WE DO */}
-          <div className="panel-glow-wrap cv-section">
-            <section className="panel rv" id="services">
-              <div className="head">
-                <div>
-                  <Eyebrow label="Our Services" />
-                  <AnimatedHeading
-                    lines={[['What', 'we', 'do']]}
-                    highlightWord="do"
-                    sectionNum="03"
-                  />
-                </div>
-                <p>
-                  Every job, from a single leak to a full heat pump or commercial system, handled by
-                  the same team from start to finish.
-                </p>
-              </div>
-
-              <div className="svc">
-                <div className="stagger-item" style={{ transitionDelay: '60ms' }}>
-                  Oil &amp; Gas Boilers
-                </div>
-                <div className="stagger-item" style={{ transitionDelay: '120ms' }}>
-                  General Plumbing
-                </div>
-                <div className="stagger-item" style={{ transitionDelay: '180ms' }}>
-                  Leak Detection
-                </div>
-                <div className="stagger-item" style={{ transitionDelay: '240ms' }}>
-                  <span className="hot">Heat Pump Installation</span>
-                </div>
-                <div className="stagger-item" style={{ transitionDelay: '300ms' }}>
-                  Power Flushing
-                </div>
-                <div className="stagger-item" style={{ transitionDelay: '360ms' }}>
-                  Bathroom Renovations
-                </div>
-              </div>
-
-              {/* Floating Photo 1 */}
-              <div
-                className="ph fl f1"
-                data-img="plumber tightening a pipe fitting with a wrench, close-up"
-                data-kw="plumber pipe wrench close up"
-              >
-                <SiteImage
-                  src="https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w=600&q=80"
-                  alt="Plumber tightening a pipe fitting with a wrench"
-                  width={600}
-                  height={420}
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Floating Photo 2 */}
-              <div
-                className="ph fl f2"
-                data-img="engineer servicing an oil or gas boiler"
-                data-kw="boiler service engineer"
-              >
-                <SiteImage
-                  src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=600&q=80"
-                  alt="Engineer servicing an oil or gas boiler"
-                  width={600}
-                  height={560}
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Floating Photo 3 */}
-              <div
-                className="ph fl f3"
-                data-img="modern bathroom renovation with tiled walk-in shower"
-                data-kw="bathroom renovation tiles shower"
-              >
-                <SiteImage
-                  src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80"
-                  alt="Modern bathroom renovation with tiled walk-in shower"
-                  width={600}
-                  height={420}
-                  loading="lazy"
-                />
-              </div>
-            </section>
-          </div>
-
-          {/* 2) 24/7 EMERGENCY BAND */}
-          <EmergencyBand />
-
-          {/* OUR PROCESS (Desktop sticky scroll storytelling / Mobile card layout) */}
-          <section className="wrap proc rv cv-section" id="process">
-            <div className="proc-story">
-              <div className="proc-sticky-col">
-                <div className="proc-head">
-                  <Eyebrow label="How It Works" />
-                  <AnimatedHeading
-                    lines={[['Our', 'Process']]}
-                    highlightWord="Process"
-                    sectionNum="05"
-                  />
-                  <p className="proc-lead">
-                    Clear communication from first assessment to final handover, with no surprises
-                    along the way.
-                  </p>
-                </div>
-
-                {/* Vertical Storytelling Progress Track (desktop) */}
-                <div className="proc-progress-wrap" aria-hidden="true">
-                  <div className="proc-progress-track">
-                    <div id="proc-story-progress" className="proc-progress-bar" />
-                  </div>
-                  <div className="proc-step-dots">
-                    {PROCESS_CARDS.map((card) => (
-                      <div
-                        key={card.num}
-                        data-process-dot={card.num}
-                        className={`proc-step-dot ${card.num === 1 ? 'is-active-step' : ''}`}
-                      >
-                        <span className="tabular-nums">
-                          {String(card.num).padStart(2, '0')}
-                        </span>
-                        <span>
-                          {card.titleLine1} {card.titleLine2}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="cards proc-steps-col">
-                {PROCESS_CARDS.map((card, idx) => (
-                  <div
-                    key={card.num}
-                    data-process-step={card.num}
-                    className={`pc premium-card stagger-item ${
-                      card.num === 1 ? 'is-active-step' : ''
-                    }`}
-                    style={{ background: card.bg, transitionDelay: `${idx * 60}ms` }}
-                  >
-                    <div
-                      className="n tabular-nums"
-                      style={{ color: card.color }}
-                      data-count={card.num}
-                      data-pad="2"
-                    >
-                      {String(card.num).padStart(2, '0')}
-                    </div>
-                    <div className="ph" data-img={card.dataImg} data-kw={card.dataKw}>
-                      <SiteImage
-                        src={card.img}
-                        alt={card.alt}
-                        width={600}
-                        height={480}
-                        loading="lazy"
-                      />
-                      <span className="ar" aria-hidden="true">
-                        <ArrowUpRight size={16} strokeWidth={1.75} />
-                      </span>
-                    </div>
-                    <div className="pc-copy">
-                      <h3 className="an">
-                        {card.titleLine1}
-                        <br />
-                        {card.titleLine2}
-                      </h3>
-                      <p className="pc-desc">{card.desc}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* 3) SOCIAL PROOF */}
-          <ReviewsSection />
-
-          {/* OUR WORKS (8-tile Bento Mosaic + View All Works -> #/our-works) */}
-          <OurWorkSection onOpenOurWorks={openOurWorks} />
-
-          {/* 4) FREE QUOTATION */}
-          <QuotationSection />
-
-          {/* FAQ SECTION */}
-          <section className="wrap faq rv cv-section" id="faq">
-            <div className="l">
-              <div>
-                <Eyebrow label="FAQ" />
-                <AnimatedHeading
-                  lines={[['Questions,'], ['answered.']]}
-                  highlightWord="answered."
-                  sectionNum="09"
-                />
-                <p className="s">
-                  Still not sure? Reach out and we’ll walk you through it. No pressure, no
-                  obligation.
-                </p>
-              </div>
-              {/* FAQ Left Photo: Plumber working under sink */}
-              <div
-                className="ph"
-                data-img="plumber working under a kitchen sink"
-                data-kw="plumber under sink"
-              >
-                <SiteImage
-                  src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80"
-                  alt="Plumber working under kitchen sink"
-                  width={600}
-                  height={550}
-                  loading="lazy"
-                />
-              </div>
-            </div>
-
-            <div className="r">
-              {/* FAQ Right Photo: Radiator and heating pipes */}
-              <div
-                className="ph"
-                data-img="radiator and heating pipes close-up"
-                data-kw="heating radiator pipes"
-              >
-                <SiteImage
-                  src="https://images.unsplash.com/photo-1542013936693-884638332954?auto=format&fit=crop&w=600&q=80"
-                  alt="Radiator and heating pipes close-up"
-                  width={600}
-                  height={340}
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Accordion Questions */}
-              {FAQ_ITEMS.map((item) => {
-                const isOpen = openFaq === item.id;
-                return (
-                  <div
-                    key={item.id}
-                    className={`q ${isOpen ? 'open' : ''}`}
-                    onClick={() => toggleFaq(item.id)}
-                    role="button"
-                    tabIndex={0}
-                    aria-expanded={isOpen}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        toggleFaq(item.id);
-                      }
-                    }}
-                  >
-                    <h4>
-                      {item.question}
-                      <span className="pm" aria-hidden="true">
-                        <span className="pm-bar h" />
-                        <span className="pm-bar v" />
-                      </span>
-                    </h4>
-                    <div className="q-body">
-                      <div className="q-body-inner">{item.answer}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          <div className="section-divider" aria-hidden="true" />
-
-          {/* 5) FIND US ON GOOGLE MAPS */}
-          <MapSection />
-
-          {/* CTA + FOOTER SECTION */}
-          <footer className="cta rv cv-section" id="contact">
-            <div className="top">
-              <div>
-                <Eyebrow label="Get In Touch" onDark />
-                <AnimatedHeading
-                  lines={[
-                    ['Complete', 'plumbing'],
-                    ['and', 'heating', 'services'],
-                  ]}
-                  highlightWord="services"
-                  sectionNum="11"
-                  onDark
-                  underlineColor="#dcf56e"
-                />
-              </div>
-              <div className="bt">
+        {route === 'our-works' ? (
+          <main id="main-content" className="route-page-fade">
+            <OurWorksPage onBackHome={navigateHome} />
+          </main>
+        ) : (
+          <main id="main-content" className="route-page-fade">
+            {/* HERO SECTION */}
+            <header className="hero" id="home">
+              <div className="tag">
+                {details.hero.description}
+                <br />
                 <a className="pill" href="#services" data-magnetic="true">
                   Explore our services{' '}
                   <i>
                     <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
                   </i>
                 </a>
-                <a className="pill dk tabular-nums" href="tel:+353870991415" data-magnetic="true">
-                  087 099 1415{' '}
+              </div>
+
+              <div className="ph photo">
+                <SiteImage
+                  src={details.hero.image.trim() || '/placeholder.svg'}
+                  alt={details.hero.imageAlt || heroTitle}
+                  width={1200}
+                  height={1500}
+                  loading="eager"
+                />
+              </div>
+
+              <h1 className="an" style={getHeroTitleStyle(heroTitle)}>
+                <span className="hero-title-line">{heroTitle}</span>
+              </h1>
+
+              {headerPhone && headerTel && (
+                <a className="badge tabular-nums" href={headerTel}>
+                  {headerPhone}{' '}
                   <i>
                     <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
                   </i>
                 </a>
+              )}
+            </header>
+
+            {/* TRUST TICKER UNDER HERO */}
+            <ServiceTicker />
+
+            {/* 1) ABOUT US */}
+            <AboutUsSection />
+
+            <div className="section-divider" aria-hidden="true" />
+
+            {/* BUILT TO LAST */}
+            <section className="wrap about rv cv-section" id="built-to-last">
+              <div className="about-head">
+                <Eyebrow label="Craftsmanship" />
+                <AnimatedHeading
+                  lines={[['Built', 'to'], ['last.']]}
+                  highlightWord="last."
+                  sectionNum="02"
+                />
               </div>
+
+              <div className="ph main clip-reveal-left">
+                <SiteImage
+                  src={details.builtToLast.mainImage.trim() || '/placeholder.svg'}
+                  alt={details.builtToLast.mainImageAlt || 'Craftsmanship showcase photo'}
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="ph sm">
+                <SiteImage
+                  src={details.builtToLast.secondaryImage.trim() || '/placeholder.svg'}
+                  alt={details.builtToLast.secondaryImageAlt || 'Equipment showcase photo'}
+                  width={600}
+                  height={420}
+                  loading="lazy"
+                />
+              </div>
+
+              {details.builtToLast.description.trim() && (
+                <p className="txt">{details.builtToLast.description}</p>
+              )}
+
+              {builtStats.map((stat, idx) => (
+                <div key={`${stat.label}-${idx}`} className={`stat s${idx + 1}`}>
+                  <b className="tabular-nums">{stat.value}</b>
+                  {stat.label.trim() && <small>{stat.label}</small>}
+                </div>
+              ))}
+            </section>
+
+            {/* WHAT WE DO */}
+            <div className="panel-glow-wrap cv-section">
+              <section className="panel rv" id="services">
+                <div className="head">
+                  <div>
+                    <Eyebrow label="Our Services" />
+                    <AnimatedHeading
+                      lines={[['What', 'we', 'do']]}
+                      highlightWord="do"
+                      sectionNum="03"
+                    />
+                  </div>
+                  {details.whatWeDo.description.trim() && (
+                    <p>{details.whatWeDo.description}</p>
+                  )}
+                </div>
+
+                {whatServices.length > 0 && (
+                  <div className="svc">
+                    {whatServices.map((serviceName, idx) => (
+                      <div
+                        key={`${serviceName}-${idx}`}
+                        className="stagger-item"
+                        style={{ transitionDelay: `${60 + idx * 60}ms` }}
+                      >
+                        {idx === highlightServiceIdx ? (
+                          <span className="hot">{serviceName}</span>
+                        ) : (
+                          serviceName
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="ph fl f1">
+                  <SiteImage
+                    src={details.whatWeDo.image1.trim() || '/placeholder.svg'}
+                    alt={details.whatWeDo.image1Alt || 'Service detail photo one'}
+                    width={600}
+                    height={420}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="ph fl f2">
+                  <SiteImage
+                    src={details.whatWeDo.image2.trim() || '/placeholder.svg'}
+                    alt={details.whatWeDo.image2Alt || 'Service detail photo two'}
+                    width={600}
+                    height={560}
+                    loading="lazy"
+                  />
+                </div>
+
+                <div className="ph fl f3">
+                  <SiteImage
+                    src={details.whatWeDo.image3.trim() || '/placeholder.svg'}
+                    alt={details.whatWeDo.image3Alt || 'Service detail photo three'}
+                    width={600}
+                    height={420}
+                    loading="lazy"
+                  />
+                </div>
+              </section>
             </div>
 
-            <div className="cols">
-              <div>
-                <h5>SERVICE AREA</h5>
-                Based in Clongall, Edenderry, Co. Offaly. Serving the Midlands and surrounding areas
-                [CONFIRM COVERAGE].
-              </div>
-              <div>
-                <h5>ABOUT</h5>
-                RSM Plumbing and Heating Ltd provides oil and gas boiler work, heat pumps, leak
-                detection, power flushing, bathroom renovations and commercial plumbing.
-              </div>
-              <div>
-                <h5>CONTACT</h5>
-                <a href="mailto:info@rsmltd.ie">info@rsmltd.ie</a>
-                <br />
-                <a href="tel:+353870991415" className="tabular-nums">
-                  087 099 1415
-                </a>
-                <br />
-                <a href="tel:+353876031075" className="tabular-nums">
-                  087 603 1075
-                </a>
-              </div>
-            </div>
+            {/* 2) EMERGENCY / DIRECT CONTACT BAND */}
+            <EmergencyBand />
 
-            <div className="foot">
-              <a className="logo-link" href="#home" aria-label="RSM Plumbing and Heating Home">
-                <RSMLogo variant="footer" height={48} />
-              </a>
-              <div className="foot-links">
-                <a href="#home">Home</a>
-                <a href="#services">Services</a>
-                <a href="#about">About</a>
+            {/* OUR PROCESS */}
+            {processCards.length > 0 && (
+              <section className="wrap proc rv cv-section" id="process">
+                <div className="proc-story">
+                  <div className="proc-sticky-col">
+                    <div className="proc-head">
+                      <Eyebrow label="How It Works" />
+                      <AnimatedHeading
+                        lines={[['Our', 'Process']]}
+                        highlightWord="Process"
+                        sectionNum="05"
+                      />
+                      <p className="proc-lead">
+                        Clear communication from first assessment to final handover, with no
+                        surprises along the way.
+                      </p>
+                    </div>
+
+                    <div className="proc-progress-wrap" aria-hidden="true">
+                      <div className="proc-progress-track">
+                        <div id="proc-story-progress" className="proc-progress-bar" />
+                      </div>
+                      <div className="proc-step-dots">
+                        {processCards.map((card, idx) => {
+                          const stepNum = idx + 1;
+                          return (
+                            <div
+                              key={`${card.title}-${stepNum}`}
+                              data-process-dot={stepNum}
+                              className={`proc-step-dot ${stepNum === 1 ? 'is-active-step' : ''}`}
+                            >
+                              <span className="tabular-nums">
+                                {String(stepNum).padStart(2, '0')}
+                              </span>
+                              <span>{card.title}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="cards proc-steps-col">
+                    {processCards.map((card, idx) => {
+                      const stepNum = idx + 1;
+                      const palette = PROCESS_PALETTES[idx % PROCESS_PALETTES.length];
+                      return (
+                        <div
+                          key={`${card.title}-${stepNum}`}
+                          data-process-step={stepNum}
+                          className={`pc premium-card stagger-item ${
+                            stepNum === 1 ? 'is-active-step' : ''
+                          }`}
+                          style={{ background: palette.bg, transitionDelay: `${idx * 60}ms` }}
+                        >
+                          <div
+                            className="n tabular-nums"
+                            style={{ color: palette.color }}
+                          >
+                            {String(stepNum).padStart(2, '0')}
+                          </div>
+                          <div className="ph">
+                            <SiteImage
+                              src={card.image.trim() || '/placeholder.svg'}
+                              alt={card.imageAlt || card.title || `Process step ${stepNum}`}
+                              width={600}
+                              height={480}
+                              loading="lazy"
+                            />
+                            <span className="ar" aria-hidden="true">
+                              <ArrowUpRight size={16} strokeWidth={1.75} />
+                            </span>
+                          </div>
+                          <div className="pc-copy">
+                            {card.title.trim() && <h3 className="an">{card.title}</h3>}
+                            {card.description.trim() && (
+                              <p className="pc-desc">{card.description}</p>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* 3) SOCIAL PROOF */}
+            <ReviewsSection />
+
+            {/* OUR WORKS */}
+            <OurWorkSection onOpenOurWorks={openOurWorks} />
+
+            {/* 4) FREE QUOTATION */}
+            <QuotationSection />
+
+            {/* FAQ SECTION */}
+            <section className="wrap faq rv cv-section" id="faq">
+              <div className="l">
+                <div>
+                  <Eyebrow label="FAQ" />
+                  {faqWords.length > 0 && (
+                    <AnimatedHeading
+                      lines={[faqWords]}
+                      highlightWord={faqHighlight}
+                      sectionNum="09"
+                    />
+                  )}
+                  {details.faq.description.trim() && (
+                    <p className="s">{details.faq.description}</p>
+                  )}
+                </div>
+                <div className="ph">
+                  <SiteImage
+                    src={details.faq.image1.trim() || '/placeholder.svg'}
+                    alt={details.faq.image1Alt || 'FAQ detail photo one'}
+                    width={600}
+                    height={550}
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+
+              <div className="r">
+                <div className="ph">
+                  <SiteImage
+                    src={details.faq.image2.trim() || '/placeholder.svg'}
+                    alt={details.faq.image2Alt || 'FAQ detail photo two'}
+                    width={600}
+                    height={340}
+                    loading="lazy"
+                  />
+                </div>
+
+                {faqItems.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div
+                      key={`${item.question}-${idx}`}
+                      className={`q ${isOpen ? 'open' : ''}`}
+                      onClick={() => toggleFaq(idx)}
+                      role="button"
+                      tabIndex={0}
+                      aria-expanded={isOpen}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          toggleFaq(idx);
+                        }
+                      }}
+                    >
+                      <h4>
+                        {item.question}
+                        <span className="pm" aria-hidden="true">
+                          <span className="pm-bar h" />
+                          <span className="pm-bar v" />
+                        </span>
+                      </h4>
+                      <div className="q-body">
+                        <div className="q-body-inner">{item.answer}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            <div className="section-divider" aria-hidden="true" />
+
+            {/* 5) FIND US ON GOOGLE MAPS */}
+            <MapSection />
+
+            {/* CTA + FOOTER SECTION */}
+            <footer className="cta rv cv-section" id="contact">
+              <div className="top">
+                <div>
+                  <Eyebrow label="Get In Touch" onDark />
+                  <AnimatedHeading
+                    lines={[
+                      ['Reliable', 'quality'],
+                      ['and', 'trusted', ...closingWords],
+                    ]}
+                    highlightWord={closingHighlight}
+                    sectionNum="11"
+                    onDark
+                    underlineColor="#dcf56e"
+                  />
+                </div>
+                <div className="bt">
+                  <a className="pill" href="#services" data-magnetic="true">
+                    Explore our services{' '}
+                    <i>
+                      <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />
+                    </i>
+                  </a>
+                  {headerPhone && headerTel && (
+                    <a className="pill dk tabular-nums" href={headerTel} data-magnetic="true">
+                      {headerPhone}{' '}
+                      <i>
+                        <Phone size={15} strokeWidth={1.75} aria-hidden="true" />
+                      </i>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="cols">
+                <div>
+                  {details.footer.serviceArea.trim() && (
+                    <>
+                      <h5>SERVICE AREA</h5>
+                      {details.footer.serviceArea}
+                    </>
+                  )}
+                </div>
+                <div>
+                  {details.footer.about.trim() && (
+                    <>
+                      <h5>ABOUT</h5>
+                      {details.footer.about}
+                    </>
+                  )}
+                </div>
+                <div>
+                  {(footerEmailHref || footerPhoneHref) && (
+                    <>
+                      <h5>CONTACT</h5>
+                      {footerEmail && footerEmailHref && (
+                        <>
+                          <a href={footerEmailHref}>{footerEmail}</a>
+                          <br />
+                        </>
+                      )}
+                      {footerPhone && footerPhoneHref && (
+                        <a href={footerPhoneHref} className="tabular-nums">
+                          {footerPhone}
+                        </a>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="foot">
                 <a
-                  href="#/our-works"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    openOurWorks();
-                  }}
+                  className="logo-link"
+                  href="#home"
+                  aria-label={`${details.businessName.trim() || 'Business'} Home`}
                 >
-                  Our Works
+                  <BrandLogo
+                    variant="footer"
+                    height={48}
+                    logoImage={details.footer.logoImage}
+                    logoText={details.logoText}
+                    businessName={details.businessName}
+                  />
                 </a>
-                <a href="#reviews">Reviews</a>
-                <a href="#contact">Contact</a>
+                <div className="foot-links">
+                  <a href="#home">Home</a>
+                  <a href="#services">Services</a>
+                  <a href="#about">About</a>
+                  <a
+                    href="#/our-works"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openOurWorks();
+                    }}
+                  >
+                    Our Works
+                  </a>
+                  <a href="#reviews">Reviews</a>
+                  <a href="#contact">Contact</a>
+                </div>
+                <span className="foot-copy">
+                  © {new Date().getFullYear()} {details.businessName.trim()}
+                </span>
               </div>
-              <span className="foot-copy">© 2026 RSM Plumbing and Heating Ltd</span>
-            </div>
-          </footer>
-        </main>
-      )}
+            </footer>
+          </main>
+        )}
 
-      {/* MOBILE STICKY BOTTOM BAR */}
-      <MobileStickyBar
-        onQuoteClick={(e) => {
-          if (route === 'our-works') {
-            e.preventDefault();
-            navigateHome('#quote');
-          }
-        }}
-      />
+        <MobileStickyBar
+          onQuoteClick={(e) => {
+            if (route === 'our-works') {
+              e.preventDefault();
+              navigateHome('#quote');
+            }
+          }}
+        />
 
-      {/* FLOATING DESKTOP CALL PILL (visible after one screen of scroll) */}
-      <a
-        id="floating-call-pill"
-        className="floating-call-pill tabular-nums"
-        href="tel:+353870991415"
-        aria-label="Call 087 099 1415"
-      >
-        <span className="floating-call-dot" aria-hidden="true">
-          <Phone size={15} strokeWidth={1.75} />
-        </span>
-        <span>Call 087 099 1415</span>
-      </a>
+        {headerPhone && headerTel && (
+          <a
+            id="floating-call-pill"
+            className="floating-call-pill tabular-nums"
+            href={headerTel}
+            aria-label={`Call ${headerPhone}`}
+          >
+            <span className="floating-call-dot" aria-hidden="true">
+              <Phone size={15} strokeWidth={1.75} />
+            </span>
+            <span>Call {headerPhone}</span>
+          </a>
+        )}
 
-      {/* BACK TO TOP BUTTON WITH SVG PROGRESS RING */}
-      <button
-        id="back-to-top-btn"
-        type="button"
-        className="back-to-top"
-        onClick={scrollToTop}
-        aria-label="Back to top"
-      >
-        <svg className="back-to-top-svg" viewBox="0 0 50 50" aria-hidden="true">
-          <circle
-            cx="25"
-            cy="25"
-            r="22"
-            fill="none"
-            stroke="rgba(20, 20, 20, 0.08)"
-            strokeWidth="2.5"
+        <button
+          id="back-to-top-btn"
+          type="button"
+          className="back-to-top"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+        >
+          <svg className="back-to-top-svg" viewBox="0 0 50 50" aria-hidden="true">
+            <circle
+              cx="25"
+              cy="25"
+              r="22"
+              fill="none"
+              stroke="rgba(20, 20, 20, 0.08)"
+              strokeWidth="2.5"
+            />
+            <circle
+              id="back-to-top-ring"
+              cx="25"
+              cy="25"
+              r="22"
+              fill="none"
+              stroke="var(--oh-primary)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray="138.23"
+              strokeDashoffset="138.23"
+            />
+          </svg>
+          <ArrowUp size={18} strokeWidth={1.75} aria-hidden="true" />
+        </button>
+
+        <VoiceExpertWidget />
+
+        {isDebugMode && (
+          <DebugPanel
+            lastMessageAt={debugState.lastMessageAt}
+            applied={debugState.applied}
+            rejected={debugState.rejected}
+            config={siteConfig}
           />
-          <circle
-            id="back-to-top-ring"
-            cx="25"
-            cy="25"
-            r="22"
-            fill="none"
-            stroke="#d9525a"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeDasharray="138.23"
-            strokeDashoffset="138.23"
-          />
-        </svg>
-        <ArrowUp size={18} strokeWidth={1.75} aria-hidden="true" />
-      </button>
-
-      {/* FLOATING VOICE EXPERT WIDGET */}
-      <VoiceExpertWidget />
-    </div>
+        )}
+      </div>
+    </SiteConfigProvider>
   );
 }

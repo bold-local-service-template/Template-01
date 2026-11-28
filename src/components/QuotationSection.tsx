@@ -1,18 +1,8 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
 import { AnimatedHeading, Eyebrow } from './ui/SectionHeading';
-
-const SERVICE_OPTIONS = [
-  'Oil Boiler',
-  'Gas Boiler',
-  'General Plumbing',
-  'Leak Detection',
-  'Power Flushing',
-  'Bathroom Renovation',
-  'Heat Pump',
-  'Commercial',
-  'Other',
-];
+import { useSiteConfig } from '../context/SiteConfigContext';
+import { buildMailtoHref, buildTelHref } from '../lib/ohConfig';
 
 interface FormErrors {
   name?: string;
@@ -23,12 +13,30 @@ interface FormErrors {
 }
 
 export const QuotationSection: React.FC = () => {
+  const { details } = useSiteConfig();
+  const { quote, whatWeDo } = details;
+
+  const serviceOptions = whatWeDo.services.map((s) => s.trim()).filter(Boolean);
+  const effectiveOptions =
+    serviceOptions.length > 0 ? [...serviceOptions, 'Other'] : ['General Enquiry'];
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [service, setService] = useState(SERVICE_OPTIONS[0]);
+  const [service, setService] = useState(effectiveOptions[0]);
   const [message, setMessage] = useState('');
   const [errors, setErrors] = useState<FormErrors>({});
+
+  useEffect(() => {
+    if (!effectiveOptions.includes(service)) {
+      setService(effectiveOptions[0]);
+    }
+  }, [effectiveOptions, service]);
+
+  const phone1Tel = buildTelHref(undefined, quote.phone1);
+  const phone2Tel = buildTelHref(undefined, quote.phone2);
+  const quoteEmail = quote.email.trim();
+  const quoteMailto = buildMailtoHref(quoteEmail);
 
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -50,13 +58,17 @@ export const QuotationSection: React.FC = () => {
     return nextErrors;
   };
 
-  // TODO: Connect Formspree / EmailJS later when backend form handling is configured
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
 
     if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+
+    const targetEmail = quoteEmail || details.footer.contactEmail.trim() || details.findUs.email.trim();
+    if (!buildMailtoHref(targetEmail)) {
       return;
     }
 
@@ -71,7 +83,7 @@ export const QuotationSection: React.FC = () => {
       message.trim(),
     ];
 
-    const mailtoUrl = `mailto:info@rsmltd.ie?subject=${encodeURIComponent(
+    const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 
@@ -82,7 +94,6 @@ export const QuotationSection: React.FC = () => {
     <div className="panel-glow-wrap cv-section">
       <section className="quote-panel rv" id="quote">
         <div className="quote-grid">
-          {/* Left Column */}
           <div>
             <Eyebrow label="Free Quotation" />
             <AnimatedHeading
@@ -93,37 +104,40 @@ export const QuotationSection: React.FC = () => {
               highlightWord="Need."
               sectionNum="08"
             />
-            <p className="quote-lead">
-              Send us your details and we will come back to you with a clear quotation [CONFIRM
-              PROCESS]. Available for residential and industrial work across the Midlands and
-              nationwide.
-            </p>
+            {quote.intro.trim() && <p className="quote-lead">{quote.intro}</p>}
 
-            <div className="quote-contact-list">
-              <a className="quote-contact-item" href="tel:+353870991415">
-                <span className="quote-contact-icon" aria-hidden="true">
-                  <Phone size={22} strokeWidth={1.75} />
-                </span>
-                <span className="tabular-nums">087 099 1415</span>
-              </a>
+            {(phone1Tel || phone2Tel || quoteMailto) && (
+              <div className="quote-contact-list">
+                {quote.phone1.trim() && phone1Tel && (
+                  <a className="quote-contact-item" href={phone1Tel}>
+                    <span className="quote-contact-icon" aria-hidden="true">
+                      <Phone size={22} strokeWidth={1.75} />
+                    </span>
+                    <span className="tabular-nums">{quote.phone1.trim()}</span>
+                  </a>
+                )}
 
-              <a className="quote-contact-item" href="tel:+353876031075">
-                <span className="quote-contact-icon" aria-hidden="true">
-                  <Phone size={22} strokeWidth={1.75} />
-                </span>
-                <span className="tabular-nums">087 603 1075</span>
-              </a>
+                {quote.phone2.trim() && phone2Tel && (
+                  <a className="quote-contact-item" href={phone2Tel}>
+                    <span className="quote-contact-icon" aria-hidden="true">
+                      <Phone size={22} strokeWidth={1.75} />
+                    </span>
+                    <span className="tabular-nums">{quote.phone2.trim()}</span>
+                  </a>
+                )}
 
-              <a className="quote-contact-item" href="mailto:info@rsmltd.ie">
-                <span className="quote-contact-icon" aria-hidden="true">
-                  <Mail size={22} strokeWidth={1.75} />
-                </span>
-                <span>info@rsmltd.ie</span>
-              </a>
-            </div>
+                {quoteEmail && quoteMailto && (
+                  <a className="quote-contact-item" href={quoteMailto}>
+                    <span className="quote-contact-icon" aria-hidden="true">
+                      <Mail size={22} strokeWidth={1.75} />
+                    </span>
+                    <span>{quoteEmail}</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
-          {/* Right Column: White Form Card */}
           <div className="quote-form-card premium-card stagger-item">
             <form onSubmit={handleSubmit} noValidate>
               <div className="form-grid">
@@ -152,7 +166,7 @@ export const QuotationSection: React.FC = () => {
                     name="email"
                     type="email"
                     required
-                    placeholder="you@example.ie"
+                    placeholder="you@example.com"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -170,7 +184,7 @@ export const QuotationSection: React.FC = () => {
                     name="phone"
                     type="tel"
                     required
-                    placeholder="087 000 0000"
+                    placeholder="Your phone number"
                     value={phone}
                     onChange={(e) => {
                       setPhone(e.target.value);
@@ -194,7 +208,7 @@ export const QuotationSection: React.FC = () => {
                     }}
                     aria-invalid={Boolean(errors.service)}
                   >
-                    {SERVICE_OPTIONS.map((opt) => (
+                    {effectiveOptions.map((opt) => (
                       <option key={opt} value={opt}>
                         {opt}
                       </option>

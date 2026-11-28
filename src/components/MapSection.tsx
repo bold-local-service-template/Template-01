@@ -1,8 +1,30 @@
 import React from 'react';
 import { Clock, ExternalLink, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { AnimatedHeading, Eyebrow } from './ui/SectionHeading';
+import { useSiteConfig } from '../context/SiteConfigContext';
+import { buildMailtoHref, buildTelHref } from '../lib/ohConfig';
 
 export const MapSection: React.FC = () => {
+  const { details } = useSiteConfig();
+  const { findUs, businessName } = details;
+
+  const query = findUs.mapQuery.trim();
+  const encodedQuery = query ? encodeURIComponent(query) : '';
+  const embedUrl = encodedQuery
+    ? `https://www.google.com/maps?q=${encodedQuery}&output=embed`
+    : '';
+  const mapsUrl = encodedQuery
+    ? `https://www.google.com/maps?q=${encodedQuery}`
+    : '';
+  const directionsUrl = encodedQuery
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodedQuery}`
+    : '';
+
+  const phoneDisplay = findUs.phone.trim();
+  const phoneHref = buildTelHref(undefined, phoneDisplay);
+  const emailDisplay = findUs.email.trim();
+  const emailHref = buildMailtoHref(emailDisplay);
+
   return (
     <section className="wrap map-sec rv cv-section" id="find-us">
       <Eyebrow label="Find Us" />
@@ -12,91 +34,100 @@ export const MapSection: React.FC = () => {
         sectionNum="10"
       />
 
-      <div className="map-grid">
-        {/* Left: Info Card */}
+      <div className={`map-grid ${!embedUrl ? 'map-grid-no-map' : ''}`}>
         <div className="map-info-card premium-card">
           <div>
-            <h3 className="map-info-title">RSM Plumbing And Heating Ltd</h3>
+            <h3 className="map-info-title">{businessName.trim() || 'Our Location'}</h3>
             <div className="map-detail-list">
-              <div className="map-detail-row">
-                <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
-                <span>Clongall, Edenderry, Co. Offaly, Ireland</span>
-              </div>
+              {findUs.address.trim() && (
+                <div className="map-detail-row">
+                  <MapPin size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{findUs.address.trim()}</span>
+                </div>
+              )}
 
-              <div className="map-detail-row">
-                <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-                <div className="tabular-nums">
-                  <a href="tel:+353870991415" className="hover:underline">
-                    087 099 1415
-                  </a>
-                  {' · '}
-                  <a href="tel:+353876031075" className="hover:underline">
-                    087 603 1075
+              {phoneDisplay && phoneHref && (
+                <div className="map-detail-row">
+                  <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <div className="tabular-nums">
+                    <a href={phoneHref} className="hover:underline">
+                      {phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+              )}
+
+              {emailDisplay && emailHref && (
+                <div className="map-detail-row">
+                  <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <a href={emailHref} className="hover:underline">
+                    {emailDisplay}
                   </a>
                 </div>
-              </div>
+              )}
 
-              <div className="map-detail-row">
-                <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-                <a href="mailto:info@rsmltd.ie" className="hover:underline">
-                  info@rsmltd.ie
-                </a>
-              </div>
-
-              <div className="map-detail-row">
-                <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
-                <span>Hours: [CONFIRM] (24/7 emergency cover)</span>
-              </div>
+              {findUs.openingHours.trim() && (
+                <div className="map-detail-row">
+                  <Clock size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{findUs.openingHours.trim()}</span>
+                </div>
+              )}
             </div>
           </div>
 
-          <div className="map-actions">
-            <a
-              className="pill"
-              href="https://www.google.com/maps/search/?api=1&query=Clongall%2C+Edenderry%2C+Co.+Offaly%2C+Ireland"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-magnetic="true"
-            >
-              Open In Google Maps{' '}
-              <i>
-                <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
-              </i>
-            </a>
+          {embedUrl && (
+            <div className="map-actions">
+              <a
+                className="pill"
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic="true"
+              >
+                Open In Google Maps{' '}
+                <i>
+                  <ExternalLink size={15} strokeWidth={1.75} aria-hidden="true" />
+                </i>
+              </a>
 
-            <a
-              className="pill light-outline"
-              href="https://www.google.com/maps/dir/?api=1&destination=Clongall%2C+Edenderry%2C+Co.+Offaly%2C+Ireland"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get Directions{' '}
-              <i>
-                <Navigation size={15} strokeWidth={1.75} aria-hidden="true" />
-              </i>
-            </a>
-          </div>
+              <a
+                className="pill light-outline"
+                href={directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Get Directions{' '}
+                <i>
+                  <Navigation size={15} strokeWidth={1.75} aria-hidden="true" />
+                </i>
+              </a>
+            </div>
+          )}
         </div>
 
-        {/* Right: Embedded Google Maps Frame */}
-        <div className="map-frame-wrap">
-          <iframe
-            src="https://www.google.com/maps?q=Clongall,Edenderry,Co.+Offaly,Ireland&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            title="RSM Plumbing and Heating location"
-          />
-          <div className="map-red-tint" aria-hidden="true" />
-          <div className="map-overlay-card">
-            <MapPin
-              size={18}
-              strokeWidth={1.75}
-              className="text-[#d9525a] shrink-0"
-              aria-hidden="true"
+        {embedUrl && (
+          <div className="map-frame-wrap">
+            <iframe
+              src={embedUrl}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title={`${businessName.trim() || 'Business'} location map`}
             />
-            <span>We Cover The Midlands And Nationwide [CONFIRM COVERAGE]</span>
+            <div className="map-red-tint" aria-hidden="true" />
+            {findUs.address.trim() && (
+              <div className="map-overlay-card">
+                <MapPin
+                  size={18}
+                  strokeWidth={1.75}
+                  style={{ color: 'var(--oh-primary)' }}
+                  className="shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{findUs.address.trim()}</span>
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </div>
     </section>
   );

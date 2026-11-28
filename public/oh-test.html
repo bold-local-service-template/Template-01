@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Open Hours Template Test Harness</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f172a;
+        color: #f8fafc;
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 360px 1fr;
+      }
+      .sidebar {
+        padding: 18px;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        overflow: auto;
+      }
+      h1 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .subtitle {
+        margin: 0;
+        font-size: 12.5px;
+        color: #94a3b8;
+        line-height: 1.45;
+      }
+      .btn-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      button {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #1e293b;
+        color: #f8fafc;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+      button:hover {
+        background: #334155;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .log-wrap {
+        flex: 1;
+        min-height: 180px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .log-title {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+      }
+      #log {
+        flex: 1;
+        margin: 0;
+        padding: 10px;
+        border-radius: 10px;
+        background: #020617;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        line-height: 1.45;
+        overflow: auto;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .frame-wrap {
+        height: 100vh;
+        background: #ffffff;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+      @media (max-width: 900px) {
+        body {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 1fr;
+        }
+        .sidebar {
+          max-height: 42vh;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .frame-wrap {
+          height: 58vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div>
+        <h1>OH Template Standard v1 Test</h1>
+        <p class="subtitle">
+          PostMessage test harness for verifying nested configs, flat dot-keys, theme derivation, and long business name text fitting.
+        </p>
+      </div>
+
+      <div class="btn-group">
+        <button id="btn-sample" type="button">
+          1. Send Sample Config (Nested)
+        </button>
+        <button id="btn-flat" type="button">
+          2. Send Flat Dot-Key Config
+        </button>
+        <button id="btn-theme" type="button">
+          3. Send Theme Only (#0b5fff)
+        </button>
+        <button id="btn-names" type="button">
+          4. Test Business Name Lengths (Click to Cycle)
+        </button>
+      </div>
+
+      <div class="log-wrap">
+        <div class="log-title">OH_READY / OH_APPLIED Log</div>
+        <pre id="log">Waiting for iframe OH_READY...</pre>
+      </div>
+    </aside>
+
+    <div class="frame-wrap">
+      <iframe id="preview-frame" src="/?debug=1" title="Template Preview"></iframe>
+    </div>
+
+    <script>
+      const frame = document.getElementById('preview-frame');
+      const logEl = document.getElementById('log');
+      const nameBtn = document.getElementById('btn-names');
+
+      const nameSamples = [
+        'RM',
+        'Test Plumbing Ltd',
+        'Dublin Heating And Plumbing Specialists Ltd',
+      ];
+      let nameIdx = 0;
+
+      function appendLog(label, payload) {
+        const ts = new Date().toLocaleTimeString();
+        const text = `[${ts}] ${label}\n${JSON.stringify(payload, null, 2)}\n\n`;
+        if (logEl.textContent === 'Waiting for iframe OH_READY...') {
+          logEl.textContent = text;
+        } else {
+          logEl.textContent = text + logEl.textContent;
+        }
+      }
+
+      function sendConfig(config) {
+        frame.contentWindow.postMessage(
+          { type: 'OH_CONFIG', version: 1, config },
+          '*'
+        );
+      }
+
+      window.addEventListener('message', (event) => {
+        if (event.source !== frame.contentWindow) return;
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'OH_READY') {
+          appendLog('OH_READY received', data);
+        } else if (data.type === 'OH_APPLIED') {
+          appendLog('OH_APPLIED received', data);
+        }
+      });
+
+      document.getElementById('btn-sample').addEventListener('click', () => {
+        sendConfig({
+          details: {
+            businessName: 'Harbour View Plumbing Ltd',
+            logoText: 'Harbour View',
+            header: {
+              logoImage: '',
+              phoneNumber: '01 555 0148',
+              phoneLink: '+00015550148',
+            },
+            hero: {
+              title: 'Harbour View Plumbing',
+              description:
+                'Modern heating upgrades, boiler servicing, and responsive plumbing care for homes and commercial premises.',
+              image: '/placeholder.svg',
+              imageAlt: 'Heating engineer servicing equipment',
+            },
+            ticker: {
+              items: [
+                'Boiler Servicing',
+                'Heat Pumps',
+                'Leak Detection',
+                'Underfloor Heating',
+                'Bathroom Refits',
+              ],
+            },
+            voiceWidget: {
+              line1: 'Lead Engineer,',
+              businessNameLine: 'Harbour View Plumbing Ltd',
+              roleLabelLine: 'Sample Specialist',
+              avatarImage: '/placeholder.svg',
+              avatarAlt: 'Sample specialist portrait',
+            },
+            about: {
+              headingHighlight: 'Harbour View Plumbing Ltd',
+              description:
+                'Dedicated heating and plumbing specialists delivering neat installations, transparent quotes, and dependable aftercare.',
+              badgeValue: '12+',
+              badgeLabel: 'Years Serving Clients',
+              cards: [
+                { title: 'Direct Support', description: 'Speak directly with an experienced technician.' },
+                { title: 'Residential & Commercial', description: 'Tailored solutions for properties of every size.' },
+                { title: 'Punctual Visits', description: 'Clear scheduling and clean handovers.' },
+                { title: 'Trusted Parts', description: 'Durable components built for long-term efficiency.' },
+              ],
+            },
+            builtToLast: {
+              stats: [
+                { value: '12+', label: 'Years Active' },
+                { value: '420+', label: 'Projects Delivered' },
+                { value: '5.0', label: 'Client Rating' },
+              ],
+            },
+            whatWeDo: {
+              services: [
+                'Boiler Upgrades',
+                'System Power Flushing',
+                'Thermal Leak Detection',
+                'Air-to-Water Heat Pumps',
+                'Full Bathroom Renovations',
+                'Commercial Maintenance',
+              ],
+            },
+            emergency: {
+              heading: 'Need Urgent Plumbing Assistance?',
+              description: 'Call our response desk directly for urgent callouts or same-day booking enquiries.',
+              button1Label: 'Call 01 555 0148',
+              button1Phone: '01 555 0148',
+              button2Label: 'Call Dispatch',
+              button2Phone: '01 555 0199',
+            },
+            reviews: {
+              headingHighlight: 'Recommended',
+              ratingScore: '5.0',
+              ratingCaption: 'Based on verified feedback',
+              items: [
+                { author: 'Sample Client A', quote: 'Prompt arrival and spotless boiler replacement.', rating: 5 },
+                { author: 'Sample Client B', quote: 'Clear quote upfront and tidy pipework throughout.', rating: 5 },
+                { author: 'Sample Client C', quote: 'Resolved our heating issue quickly and professionally.', rating: 5 },
+              ],
+            },
+            certifications: ['Sample Trade Member', 'Insured & Registered'],
+            quote: {
+              intro: 'Tell us about your project and our team will prepare a clear quotation.',
+              phone1: '01 555 0148',
+              phone2: '01 555 0199',
+              email: 'quotes@example.com',
+            },
+            findUs: {
+              mapQuery: 'Dublin, Ireland',
+              address: '12 Harbour Quay, Sample Town',
+              phone: '01 555 0148',
+              email: 'quotes@example.com',
+              openingHours: 'Mon-Fri: 8am - 6pm',
+            },
+            footer: {
+              closingHighlight: 'solutions',
+              serviceArea: 'Serving local homeowners and businesses across the region.',
+              about: 'Full-service heating, boiler, and plumbing specialists.',
+              contactPhone: '01 555 0148',
+              contactEmail: 'quotes@example.com',
+            },
+          },
+          theme: {
+            colors: {
+              primary: '#d9525a',
+            },
+          },
+        });
+      });
+
+      document.getElementById('btn-flat').addEventListener('click', () => {
+        sendConfig({
+          'details.businessName': 'Apex Climate & Plumbing',
+          'details.logoText': 'Apex Climate',
+          'details.header.phoneNumber': '01 555 0177',
+          'details.hero.title': 'Apex Climate',
+          'details.hero.description': 'Updated via flat dot-key OH_CONFIG payload with indexed list items.',
+          'details.ticker.items[0]': 'Heat Recovery',
+          'details.ticker.items[1]': 'Boiler Servicing',
+          'details.ticker.items[2]': 'Radiator Balancing',
+          'details.about.headingHighlight': 'Apex Climate & Plumbing',
+          'details.about.cards[0].title': 'Flat Key Card 1',
+          'details.about.cards[0].description': 'Populated through details.about.cards[0] dot-key syntax.',
+          'details.reviews.ratingScore': '4.9',
+          'details.reviews.ratingCaption': 'Flat-key rating summary',
+          'details.reviews.items[0].author': 'Flat Test Reviewer',
+          'details.reviews.items[0].quote': 'Verified flat dot-key testimonial update.',
+          'details.reviews.items[0].rating': 5,
+        });
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        sendConfig({
+          theme: {
+            colors: {
+              primary: '#0b5fff',
+            },
+          },
+        });
+      });
+
+      nameBtn.addEventListener('click', () => {
+        const nextName = nameSamples[nameIdx % nameSamples.length];
+        nameIdx++;
+        nameBtn.textContent = `4. Business Name: "${nextName}" (Click for next)`;
+        sendConfig({
+          'details.businessName': nextName,
+          'details.logoText': nextName,
+          'details.hero.title': nextName,
+          'details.about.headingHighlight': nextName,
+          'details.voiceWidget.businessNameLine': nextName,
+        });
+      });
+    </script>
+  </body>
+</html>

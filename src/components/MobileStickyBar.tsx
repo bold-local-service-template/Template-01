@@ -1,12 +1,19 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowUpRight, Phone } from 'lucide-react';
+import { useSiteConfig } from '../context/SiteConfigContext';
+import { buildTelHref } from '../lib/ohConfig';
 
 interface MobileStickyBarProps {
   onQuoteClick?: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onQuoteClick }) => {
+  const { details } = useSiteConfig();
   const barRef = useRef<HTMLDivElement | null>(null);
+
+  const phoneDisplay = details.header.phoneNumber.trim();
+  const telHref = buildTelHref(details.header.phoneLink, phoneDisplay);
+  const hasCall = Boolean(phoneDisplay && telHref);
 
   useEffect(() => {
     const bar = barRef.current;
@@ -69,11 +76,18 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({ onQuoteClick }
   }, []);
 
   return (
-    <div ref={barRef} className="mobile-sticky-bar" role="region" aria-label="Quick contact actions">
-      <a className="mobile-sticky-btn call" href="tel:+353870991415">
-        <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
-        <span>Call Now</span>
-      </a>
+    <div
+      ref={barRef}
+      className={`mobile-sticky-bar ${!hasCall ? 'single-btn' : ''}`}
+      role="region"
+      aria-label="Quick contact actions"
+    >
+      {hasCall && (
+        <a className="mobile-sticky-btn call" href={telHref}>
+          <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
+          <span>Call Now</span>
+        </a>
+      )}
       <a className="mobile-sticky-btn quote" href="#quote" onClick={onQuoteClick}>
         <span>Get Quote</span>
         <ArrowUpRight size={16} strokeWidth={1.75} aria-hidden="true" />

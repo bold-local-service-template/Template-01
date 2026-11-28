@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import type { GalleryManifestItem } from 'virtual:gallery-manifest';
+import type { GalleryImageItem } from '../siteConfig';
 
 interface GalleryLightboxProps {
-  items: GalleryManifestItem[];
+  items: GalleryImageItem[];
   activeIndex: number | null;
   onChangeIndex: (nextIndex: number) => void;
   onClose: () => void;
@@ -47,7 +47,6 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
     onChangeIndex((activeIndex + 1) % items.length);
   }, [activeIndex, items.length, onChangeIndex]);
 
-  // Body class for hiding mobile sticky bar & locking background scroll
   useEffect(() => {
     if (!isOpen) return;
     document.body.classList.add('lightbox-open');
@@ -56,7 +55,6 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
     };
   }, [isOpen]);
 
-  // Preload neighboring full images
   useEffect(() => {
     if (!isOpen || activeIndex === null || items.length <= 1) return;
     const prevIdx = (activeIndex - 1 + items.length) % items.length;
@@ -65,19 +63,16 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
       const neighbor = items[idx];
       if (!neighbor) return;
       const img = new window.Image();
-      img.src =
-        neighbor.fullWebpSrc || neighbor.fullSrc || neighbor.webpSrc || neighbor.src;
+      img.src = neighbor.src;
     });
   }, [isOpen, activeIndex, items]);
 
-  // Keep active thumbnail centered inside strip
   useEffect(() => {
     if (!isOpen || activeIndex === null || !thumbStripRef.current) return;
     const activeThumb = thumbStripRef.current.children[activeIndex] as HTMLElement | undefined;
     activeThumb?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
   }, [isOpen, activeIndex]);
 
-  // Keyboard navigation + focus trap
   useEffect(() => {
     if (!isOpen) return;
 
@@ -118,16 +113,13 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
     return null;
   }
 
-  const fullWebp = currentItem.fullWebpSrc || currentItem.webpSrc;
-  const fullSrc = currentItem.fullSrc || currentItem.src;
-
   return (
     <div
       ref={modalRef}
       className="lightbox-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-label="Job photo lightbox"
+      aria-label="Project photo lightbox"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
@@ -171,7 +163,6 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
           }
         }
 
-        // Double-tap zoom toggle
         const now = Date.now();
         if (now - lastTapRef.current < 280) {
           setZoomScale((prev) => (prev > 1 ? 1 : 2));
@@ -201,20 +192,17 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
 
       <div className="lightbox-stage">
         <div className="lightbox-media-frame">
-          <picture>
-            {fullWebp && <source type="image/webp" srcSet={fullWebp} />}
-            <img
-              className="lightbox-img"
-              src={fullSrc}
-              alt={currentItem.alt}
-              style={{ transform: `scale(${zoomScale})` }}
-              onDoubleClick={() => setZoomScale((prev) => (prev > 1 ? 1 : 2))}
-            />
-          </picture>
+          <img
+            className="lightbox-img"
+            src={currentItem.src}
+            alt={currentItem.alt}
+            style={{ transform: `scale(${zoomScale})` }}
+            onDoubleClick={() => setZoomScale((prev) => (prev > 1 ? 1 : 2))}
+          />
         </div>
 
         <div className="lightbox-bar">
-          <span>{currentItem.category}</span>
+          <span>{currentItem.alt || `Project ${activeIndex + 1}`}</span>
           <span className="tabular-nums">
             {activeIndex + 1} / {items.length}
           </span>
@@ -229,7 +217,7 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
           >
             {items.map((item, idx) => (
               <button
-                key={item.id}
+                key={`${item.src}-${idx}`}
                 type="button"
                 className={`lightbox-thumb ${idx === activeIndex ? 'is-active' : ''}`}
                 onClick={() => {
@@ -239,17 +227,7 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
                 aria-label={`Open photo ${idx + 1}: ${item.alt}`}
                 aria-current={idx === activeIndex ? 'true' : undefined}
               >
-                <picture>
-                  {(item.thumbWebpSrc || item.webpSrc) && (
-                    <source type="image/webp" srcSet={item.thumbWebpSrc || item.webpSrc} />
-                  )}
-                  <img
-                    src={item.thumbSrc || item.src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </picture>
+                <img src={item.src} alt="" loading="lazy" decoding="async" />
               </button>
             ))}
           </div>

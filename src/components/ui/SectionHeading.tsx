@@ -20,14 +20,19 @@ interface AnimatedHeadingProps {
   align?: 'left' | 'right';
   onDark?: boolean;
   className?: string;
+  headingStyle?: React.CSSProperties;
   underlineColor?: string;
   as?: 'h2' | 'h3';
   immediate?: boolean;
 }
 
+function normalizeToken(text: string): string {
+  return text.replace(/[.,!?]/g, '').toLowerCase();
+}
+
 /**
  * Word-by-word rise-from-mask Anton heading with optional outlined section number
- * and light-red gradient-clipped keyword + animated underline stroke.
+ * and gradient-clipped keyword(s) + animated underline stroke.
  */
 export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
   lines,
@@ -36,11 +41,19 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
   align = 'left',
   onDark = false,
   className = '',
-  underlineColor = '#d9525a',
+  headingStyle,
+  underlineColor = 'var(--oh-primary)',
   as: Tag = 'h2',
   immediate = false,
 }) => {
   let wordIndex = 0;
+
+  const targetTokens = highlightWord
+    .trim()
+    .split(/\s+/)
+    .map(normalizeToken)
+    .filter(Boolean);
+  const targetSet = new Set(targetTokens);
 
   return (
     <div className={`heading-stage ${immediate ? 'sh' : ''}`}>
@@ -54,15 +67,14 @@ export const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
           {sectionNum}
         </span>
       )}
-      <Tag className={`an section-heading ${className}`}>
+      <Tag className={`an section-heading ${className}`} style={headingStyle}>
         {lines.map((lineWords, lineIdx) => (
           <React.Fragment key={lineIdx}>
             {lineWords.map((word, wIdx) => {
               const currentIdx = wordIndex++;
-              const normalizedWord = word.replace(/[.,!?]/g, '').toLowerCase();
-              const normalizedTarget = highlightWord.replace(/[.,!?]/g, '').toLowerCase();
+              const normalizedWord = normalizeToken(word);
               const isHighlighted =
-                normalizedWord === normalizedTarget && highlightWord.length > 0;
+                normalizedWord.length > 0 && targetSet.has(normalizedWord);
 
               return (
                 <React.Fragment key={`${lineIdx}-${wIdx}`}>
@@ -124,20 +136,23 @@ export const SiteImage: React.FC<SiteImageProps> = ({
   className = '',
   onLoad,
   onError,
+  src,
   ...rest
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    setLoaded(false);
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setLoaded(true);
     }
-  }, []);
+  }, [src]);
 
   return (
     <img
       ref={imgRef}
+      src={src}
       decoding="async"
       {...rest}
       className={`site-fade-img ${loaded ? 'is-loaded' : ''} ${className}`}
@@ -146,7 +161,6 @@ export const SiteImage: React.FC<SiteImageProps> = ({
         onLoad?.(e);
       }}
       onError={(e) => {
-        (e.currentTarget as HTMLElement).style.display = 'none';
         onError?.(e);
       }}
     />

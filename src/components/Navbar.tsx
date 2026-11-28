@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
-import { RSMLogo } from './RSMLogo';
+import { BrandLogo } from './BrandLogo';
+import { useSiteConfig } from '../context/SiteConfigContext';
+import { buildTelHref } from '../lib/ohConfig';
 
 interface NavLinkItem {
   label: string;
@@ -30,6 +32,11 @@ export const Navbar: React.FC<NavbarProps> = ({
   onNavigateHome,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { details } = useSiteConfig();
+
+  const phoneDisplay = details.header.phoneNumber.trim();
+  const telHref = buildTelHref(details.header.phoneLink, phoneDisplay);
+  const brandLabel = details.logoText.trim() || details.businessName.trim();
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -68,10 +75,16 @@ export const Navbar: React.FC<NavbarProps> = ({
         <a
           className="logo-link"
           href="#home"
-          aria-label="RSM Plumbing and Heating Home"
+          aria-label={`${brandLabel} Home`}
           onClick={(e) => handleLogoOrQuoteClick(e, '#home')}
         >
-          <RSMLogo height={52} variant="light" />
+          <BrandLogo
+            height={52}
+            variant="light"
+            logoImage={details.header.logoImage}
+            logoText={details.logoText}
+            businessName={details.businessName}
+          />
         </a>
 
         <div className="links">
@@ -93,12 +106,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </div>
 
-        <a className="nav-open-pill tabular-nums" href="tel:+353870991415">
-          <span className="nav-status-dot" aria-hidden="true" />
-          <span>Open Now · 24/7</span>
-          <Phone size={14} strokeWidth={1.75} className="text-[#d9525a]" aria-hidden="true" />
-          <span>087 099 1415</span>
-        </a>
+        {phoneDisplay && telHref && (
+          <a className="nav-open-pill tabular-nums" href={telHref}>
+            <span className="nav-status-dot" aria-hidden="true" />
+            <Phone size={14} strokeWidth={1.75} className="text-[var(--oh-primary)]" aria-hidden="true" />
+            <span>{phoneDisplay}</span>
+          </a>
+        )}
 
         <a
           className="pill"
