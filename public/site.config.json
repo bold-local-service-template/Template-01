@@ -8,7 +8,7 @@
       "phoneLink": ""
     },
     "hero": {
-      "title": "Your business name",
+      "title": "",
       "description": "Reliable service and quality workmanship for homes and businesses. Get in touch with our team to discuss your next project.",
       "image": "/placeholder.svg",
       "imageAlt": "Service engineer at work"
@@ -25,13 +25,13 @@
     },
     "voiceWidget": {
       "line1": "Customer Support,",
-      "businessNameLine": "Your business name",
+      "businessNameLine": "",
       "roleLabelLine": "Team Expert",
       "avatarImage": "/placeholder.svg",
       "avatarAlt": "Team expert portrait"
     },
     "about": {
-      "headingHighlight": "Your business name",
+      "headingHighlight": "",
       "description": "We deliver dependable work for residential and commercial clients, focusing on clear communication, lasting quality, and careful attention to detail from start to finish.",
       "badgeValue": "",
       "badgeLabel": "",

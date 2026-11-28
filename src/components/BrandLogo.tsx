@@ -17,7 +17,8 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   variant = 'light',
   height = 50,
 }) => {
-  const displayText = logoText.trim() || businessName.trim();
+  const effectiveBusinessName = businessName.trim() || 'Your business name';
+  const displayText = logoText.trim() || effectiveBusinessName;
   const isDark = variant === 'dark';
 
   if (logoImage.trim()) {

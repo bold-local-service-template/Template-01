@@ -1,12 +1,14 @@
 import React from 'react';
 import { Clock, ExternalLink, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { AnimatedHeading, Eyebrow } from './ui/SectionHeading';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
 import { buildMailtoHref, buildTelHref } from '../lib/ohConfig';
 
 export const MapSection: React.FC = () => {
   const { details } = useSiteConfig();
+  const isHosted = useIsHosted();
   const { findUs, businessName } = details;
+  const effectiveBusinessName = businessName.trim() || 'Your business name';
 
   const query = findUs.mapQuery.trim();
   const encodedQuery = query ? encodeURIComponent(query) : '';
@@ -20,24 +22,40 @@ export const MapSection: React.FC = () => {
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodedQuery}`
     : '';
 
+  const addressDisplay = findUs.address.trim();
   const phoneDisplay = findUs.phone.trim();
   const phoneHref = buildTelHref(undefined, phoneDisplay);
   const emailDisplay = findUs.email.trim();
   const emailHref = buildMailtoHref(emailDisplay);
+  const openingHoursDisplay = findUs.openingHours.trim();
+
+  const hasAnyContent = Boolean(
+    embedUrl ||
+      addressDisplay ||
+      (phoneDisplay && phoneHref) ||
+      (emailDisplay && emailHref) ||
+      openingHoursDisplay
+  );
+
+  if (isHosted && !hasAnyContent) {
+    return null;
+  }
 
   return (
-    <section className="wrap map-sec rv cv-section" id="find-us">
-      <Eyebrow label="Find Us" />
-      <AnimatedHeading
-        lines={[['Find', 'Us', 'On', 'Google', 'Maps.']]}
-        highlightWord="Google"
-        sectionNum="10"
-      />
+    <>
+      <div className="section-divider" aria-hidden="true" />
+      <section className="wrap map-sec rv cv-section" id="find-us">
+        <Eyebrow label="Find Us" />
+        <AnimatedHeading
+          lines={[['Find', 'Us', 'On', 'Google', 'Maps.']]}
+          highlightWord="Google"
+          sectionNum="10"
+        />
 
-      <div className={`map-grid ${!embedUrl ? 'map-grid-no-map' : ''}`}>
-        <div className="map-info-card premium-card">
-          <div>
-            <h3 className="map-info-title">{businessName.trim() || 'Our Location'}</h3>
+        <div className={`map-grid ${!embedUrl ? 'map-grid-no-map' : ''}`}>
+          <div className="map-info-card premium-card">
+            <div>
+              <h3 className="map-info-title">{effectiveBusinessName}</h3>
             <div className="map-detail-list">
               {findUs.address.trim() && (
                 <div className="map-detail-row">
@@ -130,5 +148,6 @@ export const MapSection: React.FC = () => {
         )}
       </div>
     </section>
+    </>
   );
 };

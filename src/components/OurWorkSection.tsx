@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Camera } from 'lucide-react';
 import { AnimatedHeading, Eyebrow } from './ui/SectionHeading';
 import { GalleryLightbox } from './GalleryLightbox';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
 
 interface OurWorkSectionProps {
   onOpenOurWorks: () => void;
@@ -21,6 +21,7 @@ const BENTO_SLOT_CLASSES = [
 
 export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }) => {
   const { details } = useSiteConfig();
+  const isHosted = useIsHosted();
   const { ourWork } = details;
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
@@ -31,6 +32,10 @@ export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }
     .filter((img) => img.src.trim())
     .map((img) => ({ src: img.src.trim(), alt: img.alt.trim() || 'Project photo' }));
   const featuredPhotos = validPhotos.slice(0, 8);
+
+  if (isHosted && validPhotos.length === 0) {
+    return null;
+  }
 
   const buttonLabel = ourWork.buttonLabel.trim();
   const buttonLink = ourWork.buttonLink.trim();

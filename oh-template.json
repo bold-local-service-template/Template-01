@@ -60,8 +60,8 @@
           "label": "Hero title",
           "type": "text",
           "maxLength": 120,
-          "default": "Your business name",
-          "help": "Large display title at the bottom of the hero. Falls back to Business name if empty."
+          "default": "",
+          "help": "Large display title at the bottom of the hero. Leave empty to use the business name."
         },
         {
           "key": "details.hero.description",
@@ -128,8 +128,8 @@
           "label": "Business name line",
           "type": "text",
           "maxLength": 120,
-          "default": "Your business name",
-          "help": "Second line in the voice card and subtitle in the voice modal."
+          "default": "",
+          "help": "Second line in the voice card and subtitle in the voice modal. Leave empty to use the business name."
         },
         {
           "key": "details.voiceWidget.roleLabelLine",
@@ -166,8 +166,8 @@
           "label": "Highlighted business name in heading",
           "type": "text",
           "maxLength": 120,
-          "default": "Your business name",
-          "help": "Highlighted portion of the About Us heading."
+          "default": "",
+          "help": "Highlighted portion of the About Us heading. Leave empty to use the business name."
         },
         {
           "key": "details.about.description",

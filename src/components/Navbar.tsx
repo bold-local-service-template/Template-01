@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Menu, Phone, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
 import { buildTelHref } from '../lib/ohConfig';
 
 interface NavLinkItem {
@@ -33,10 +33,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { details } = useSiteConfig();
+  const isHosted = useIsHosted();
 
   const phoneDisplay = details.header.phoneNumber.trim();
   const telHref = buildTelHref(details.header.phoneLink, phoneDisplay);
-  const brandLabel = details.logoText.trim() || details.businessName.trim();
+  const effectiveBusinessName = details.businessName.trim() || 'Your business name';
+  const brandLabel = details.logoText.trim() || effectiveBusinessName;
+  const hasGalleryImages = details.ourWork.galleryImages.some((img) => img.src.trim() !== '');
+  const visibleLinks =
+    isHosted && !hasGalleryImages
+      ? NAV_LINKS.filter((link) => link.route !== 'our-works')
+      : NAV_LINKS;
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -88,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         <div className="links">
-          {NAV_LINKS.map((link, idx) => {
+          {visibleLinks.map((link, idx) => {
             const isOurWorksActive = currentRoute === 'our-works' && link.route === 'our-works';
             const isDefaultHomeActive = currentRoute === 'home' && idx === 0;
             return (
@@ -147,7 +154,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {mobileOpen && (
         <div className="mobile-drawer" role="dialog" aria-label="Mobile Navigation">
-          {NAV_LINKS.map((link) => (
+          {visibleLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}

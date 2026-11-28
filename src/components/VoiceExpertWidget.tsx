@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
 import { buildTelHref } from '../lib/ohConfig';
 
 type VoiceStatus = 'idle' | 'connecting' | 'connected' | 'error';
@@ -64,6 +64,7 @@ function base64Pcm16ToFloat32(base64: string): Float32Array {
 
 export const VoiceExpertWidget: React.FC = () => {
   const { details } = useSiteConfig();
+  const isHosted = useIsHosted();
   const [launcherDismissed, setLauncherDismissed] = useState(false);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
   const [status, setStatus] = useState<VoiceStatus>('idle');
@@ -83,10 +84,13 @@ export const VoiceExpertWidget: React.FC = () => {
   const speakingTimeoutRef = useRef<number | null>(null);
 
   const line1 = details.voiceWidget.line1.trim();
+  const effectiveBusinessName = details.businessName.trim() || 'Your business name';
   const businessNameLine =
-    details.voiceWidget.businessNameLine.trim() || details.businessName.trim();
+    details.voiceWidget.businessNameLine.trim() || effectiveBusinessName;
   const roleLabelLine = details.voiceWidget.roleLabelLine.trim() || 'Team Expert';
-  const avatarSrc = details.voiceWidget.avatarImage.trim() || '/placeholder.svg';
+  const rawAvatar = details.voiceWidget.avatarImage.trim();
+  const showAvatar = !isHosted || Boolean(rawAvatar);
+  const avatarSrc = rawAvatar || '/placeholder.svg';
   const avatarAlt = details.voiceWidget.avatarAlt.trim() || roleLabelLine;
   const fallbackPhone = details.header.phoneNumber.trim();
   const fallbackTelHref = buildTelHref(details.header.phoneLink, fallbackPhone);
@@ -408,10 +412,12 @@ export const VoiceExpertWidget: React.FC = () => {
         >
           <div className="voice-chat-header">
             <div className="voice-chat-identity">
-              <div className="voice-chat-avatar-wrap">
-                <img src={avatarSrc} alt={avatarAlt} className="voice-chat-avatar" />
-                <span className="voice-chat-avatar-dot" aria-hidden="true" />
-              </div>
+              {showAvatar && (
+                <div className="voice-chat-avatar-wrap">
+                  <img src={avatarSrc} alt={avatarAlt} className="voice-chat-avatar" />
+                  <span className="voice-chat-avatar-dot" aria-hidden="true" />
+                </div>
+              )}
               <div className="voice-chat-titles">
                 <div className="voice-chat-name">{roleLabelLine}</div>
                 <div className="voice-chat-company">{businessNameLine}</div>
@@ -502,7 +508,11 @@ export const VoiceExpertWidget: React.FC = () => {
         </section>
       )}
 
-      <div className={`voice-launcher-card ${voiceModalOpen ? 'is-under-modal' : ''}`}>
+      <div
+        className={`voice-launcher-card ${voiceModalOpen ? 'is-under-modal' : ''} ${
+          !showAvatar ? 'no-avatar' : ''
+        }`}
+      >
         <button
           type="button"
           className="voice-launcher-close"
@@ -512,9 +522,11 @@ export const VoiceExpertWidget: React.FC = () => {
           <X size={15} strokeWidth={2} aria-hidden="true" />
         </button>
 
-        <div className="voice-launcher-photo-wrap">
-          <img src={avatarSrc} alt={avatarAlt} className="voice-launcher-photo" />
-        </div>
+        {showAvatar && (
+          <div className="voice-launcher-photo-wrap">
+            <img src={avatarSrc} alt={avatarAlt} className="voice-launcher-photo" />
+          </div>
+        )}
 
         <div className="voice-launcher-body">
           <div className="voice-online-row">

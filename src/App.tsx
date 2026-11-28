@@ -20,6 +20,7 @@ import { ServiceTicker } from './components/ServiceTicker';
 import { VoiceExpertWidget } from './components/VoiceExpertWidget';
 import { DebugPanel } from './components/DebugPanel';
 import { AnimatedHeading, Eyebrow, SiteImage } from './components/ui/SectionHeading';
+import { AbstractThemeGraphic } from './components/ui/AbstractThemeGraphic';
 import { DEFAULT_SITE_CONFIG, type SiteConfig } from './siteConfig';
 import { SiteConfigProvider } from './context/SiteConfigContext';
 import {
@@ -28,6 +29,7 @@ import {
   buildTelHref,
   detectHostedTarget,
   fetchHostedPreview,
+  prepareHostedConfig,
   type RejectedField,
 } from './lib/ohConfig';
 import { applyThemeColors } from './lib/theme';
@@ -130,7 +132,7 @@ export default function App() {
 
   // Sync document title & meta description dynamically
   useEffect(() => {
-    const title = siteConfig.details.businessName.trim() || 'Business Website';
+    const title = siteConfig.details.businessName.trim() || 'Your business name';
     const desc =
       siteConfig.details.hero.description.trim() ||
       'Reliable service and quality workmanship.';
@@ -149,7 +151,11 @@ export default function App() {
       if (cancelled) return;
       if (res.status === 'ok') {
         const appliedResult = applyIncomingConfig(res.config, DEFAULT_SITE_CONFIG);
-        setSiteConfig(appliedResult.config);
+        setSiteConfig(
+          isDebugMode
+            ? appliedResult.config
+            : prepareHostedConfig(appliedResult.config, appliedResult.applied)
+        );
         setHostedStatus('ok');
       } else if (res.status === 'expired') {
         setHostedStatus('expired');
@@ -161,7 +167,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [initialTarget]);
+  }, [initialTarget, isDebugMode]);
 
   // Open Hours postMessage receiver (single message listener)
   useEffect(() => {
@@ -602,16 +608,31 @@ export default function App() {
   }
 
   const { details } = siteConfig;
-  const heroTitle = details.hero.title.trim() || details.businessName.trim();
+  const isHosted = hostedStatus === 'ok' && !isDebugMode;
+  const effectiveBusinessName = details.businessName.trim() || 'Your business name';
+  const heroTitle = details.hero.title.trim() || effectiveBusinessName;
   const headerPhone = details.header.phoneNumber.trim();
   const headerTel = buildTelHref(details.header.phoneLink, headerPhone);
+
+  const rawHeroImg = details.hero.image.trim();
+  const showAbstractHero = isHosted && !rawHeroImg;
 
   const builtStats = details.builtToLast.stats
     .filter((s) => s.value.trim() || s.label.trim())
     .slice(0, 3);
+  const rawBuiltMain = details.builtToLast.mainImage.trim();
+  const rawBuiltSecondary = details.builtToLast.secondaryImage.trim();
+  const showAbstractBuiltMain = isHosted && !rawBuiltMain;
+  const showBuiltSecondary = !isHosted || Boolean(rawBuiltSecondary);
 
   const whatServices = details.whatWeDo.services.map((s) => s.trim()).filter(Boolean);
   const highlightServiceIdx = whatServices.length >= 4 ? 3 : Math.floor(whatServices.length / 2);
+  const rawWhatImg1 = details.whatWeDo.image1.trim();
+  const rawWhatImg2 = details.whatWeDo.image2.trim();
+  const rawWhatImg3 = details.whatWeDo.image3.trim();
+  const showAbstractWhat1 = isHosted && !rawWhatImg1;
+  const showWhat2 = !isHosted || Boolean(rawWhatImg2);
+  const showWhat3 = !isHosted || Boolean(rawWhatImg3);
 
   const processCards = details.process.cards
     .filter((c) => c.title.trim() || c.description.trim())
@@ -620,17 +641,33 @@ export default function App() {
   const faqItems = details.faq.items.filter((f) => f.question.trim() || f.answer.trim());
   const faqWords = details.faq.heading.trim().split(/\s+/).filter(Boolean);
   const faqHighlight = faqWords[faqWords.length - 1] || '';
+  const rawFaqImg1 = details.faq.image1.trim();
+  const rawFaqImg2 = details.faq.image2.trim();
+  const showFaqImg1 = !isHosted || Boolean(rawFaqImg1);
+  const showFaqImg2 = !isHosted || Boolean(rawFaqImg2);
+
+  const hasGalleryImages = details.ourWork.galleryImages.some((img) => img.src.trim() !== '');
+  const showOurWorksLink = !isHosted || hasGalleryImages;
 
   const closingHighlight = details.footer.closingHighlight.trim() || 'services';
   const closingWords = closingHighlight.split(/\s+/).filter(Boolean);
 
-  const footerPhone = details.footer.contactPhone.trim() || headerPhone;
+  const footerPhone = isHosted
+    ? details.footer.contactPhone.trim()
+    : details.footer.contactPhone.trim() || headerPhone;
   const footerPhoneHref = buildTelHref(undefined, footerPhone);
   const footerEmail = details.footer.contactEmail.trim();
   const footerEmailHref = buildMailtoHref(footerEmail);
 
+  const hasServiceAreaCol = Boolean(details.footer.serviceArea.trim());
+  const hasAboutCol = Boolean(details.footer.about.trim());
+  const hasContactCol = Boolean(
+    (footerEmail && footerEmailHref) || (footerPhone && footerPhoneHref)
+  );
+  const visibleFooterCols = [hasServiceAreaCol, hasAboutCol, hasContactCol].filter(Boolean).length;
+
   return (
-    <SiteConfigProvider config={siteConfig}>
+    <SiteConfigProvider config={siteConfig} isHosted={isHosted}>
       <div className="min-h-screen bg-white text-[#141414] antialiased">
         <a className="skip-link" href="#main-content">
           Skip to main content
@@ -661,14 +698,18 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="ph photo">
-                <SiteImage
-                  src={details.hero.image.trim() || '/placeholder.svg'}
-                  alt={details.hero.imageAlt || heroTitle}
-                  width={1200}
-                  height={1500}
-                  loading="eager"
-                />
+              <div className={`ph photo ${showAbstractHero ? 'is-abstract' : ''}`}>
+                {showAbstractHero ? (
+                  <AbstractThemeGraphic variant="hero" />
+                ) : (
+                  <SiteImage
+                    src={rawHeroImg || '/placeholder.svg'}
+                    alt={details.hero.imageAlt || heroTitle}
+                    width={1200}
+                    height={1500}
+                    loading="eager"
+                  />
+                )}
               </div>
 
               <h1 className="an" style={getHeroTitleStyle(heroTitle)}>
@@ -694,7 +735,10 @@ export default function App() {
             <div className="section-divider" aria-hidden="true" />
 
             {/* BUILT TO LAST */}
-            <section className="wrap about rv cv-section" id="built-to-last">
+            <section
+              className={`wrap about rv cv-section ${!showBuiltSecondary ? 'no-secondary' : ''}`}
+              id="built-to-last"
+            >
               <div className="about-head">
                 <Eyebrow label="Craftsmanship" />
                 <AnimatedHeading
@@ -704,25 +748,31 @@ export default function App() {
                 />
               </div>
 
-              <div className="ph main clip-reveal-left">
-                <SiteImage
-                  src={details.builtToLast.mainImage.trim() || '/placeholder.svg'}
-                  alt={details.builtToLast.mainImageAlt || 'Craftsmanship showcase photo'}
-                  width={800}
-                  height={1000}
-                  loading="lazy"
-                />
+              <div className={`ph main clip-reveal-left ${showAbstractBuiltMain ? 'is-abstract' : ''}`}>
+                {showAbstractBuiltMain ? (
+                  <AbstractThemeGraphic variant="crafted" />
+                ) : (
+                  <SiteImage
+                    src={rawBuiltMain || '/placeholder.svg'}
+                    alt={details.builtToLast.mainImageAlt || 'Craftsmanship showcase photo'}
+                    width={800}
+                    height={1000}
+                    loading="lazy"
+                  />
+                )}
               </div>
 
-              <div className="ph sm">
-                <SiteImage
-                  src={details.builtToLast.secondaryImage.trim() || '/placeholder.svg'}
-                  alt={details.builtToLast.secondaryImageAlt || 'Equipment showcase photo'}
-                  width={600}
-                  height={420}
-                  loading="lazy"
-                />
-              </div>
+              {showBuiltSecondary && (
+                <div className="ph sm">
+                  <SiteImage
+                    src={rawBuiltSecondary || '/placeholder.svg'}
+                    alt={details.builtToLast.secondaryImageAlt || 'Equipment showcase photo'}
+                    width={600}
+                    height={420}
+                    loading="lazy"
+                  />
+                </div>
+              )}
 
               {details.builtToLast.description.trim() && (
                 <p className="txt">{details.builtToLast.description}</p>
@@ -771,35 +821,43 @@ export default function App() {
                   </div>
                 )}
 
-                <div className="ph fl f1">
-                  <SiteImage
-                    src={details.whatWeDo.image1.trim() || '/placeholder.svg'}
-                    alt={details.whatWeDo.image1Alt || 'Service detail photo one'}
-                    width={600}
-                    height={420}
-                    loading="lazy"
-                  />
+                <div className={`ph fl f1 ${showAbstractWhat1 ? 'is-abstract' : ''}`}>
+                  {showAbstractWhat1 ? (
+                    <AbstractThemeGraphic variant="service" />
+                  ) : (
+                    <SiteImage
+                      src={rawWhatImg1 || '/placeholder.svg'}
+                      alt={details.whatWeDo.image1Alt || 'Service detail photo one'}
+                      width={600}
+                      height={420}
+                      loading="lazy"
+                    />
+                  )}
                 </div>
 
-                <div className="ph fl f2">
-                  <SiteImage
-                    src={details.whatWeDo.image2.trim() || '/placeholder.svg'}
-                    alt={details.whatWeDo.image2Alt || 'Service detail photo two'}
-                    width={600}
-                    height={560}
-                    loading="lazy"
-                  />
-                </div>
+                {showWhat2 && (
+                  <div className="ph fl f2">
+                    <SiteImage
+                      src={rawWhatImg2 || '/placeholder.svg'}
+                      alt={details.whatWeDo.image2Alt || 'Service detail photo two'}
+                      width={600}
+                      height={560}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
 
-                <div className="ph fl f3">
-                  <SiteImage
-                    src={details.whatWeDo.image3.trim() || '/placeholder.svg'}
-                    alt={details.whatWeDo.image3Alt || 'Service detail photo three'}
-                    width={600}
-                    height={420}
-                    loading="lazy"
-                  />
-                </div>
+                {showWhat3 && (
+                  <div className="ph fl f3">
+                    <SiteImage
+                      src={rawWhatImg3 || '/placeholder.svg'}
+                      alt={details.whatWeDo.image3Alt || 'Service detail photo three'}
+                      width={600}
+                      height={420}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
               </section>
             </div>
 
@@ -852,13 +910,15 @@ export default function App() {
                     {processCards.map((card, idx) => {
                       const stepNum = idx + 1;
                       const palette = PROCESS_PALETTES[idx % PROCESS_PALETTES.length];
+                      const rawCardImg = card.image.trim();
+                      const showCardImg = !isHosted || Boolean(rawCardImg);
                       return (
                         <div
                           key={`${card.title}-${stepNum}`}
                           data-process-step={stepNum}
                           className={`pc premium-card stagger-item ${
                             stepNum === 1 ? 'is-active-step' : ''
-                          }`}
+                          } ${!showCardImg ? 'pc-no-image' : ''}`}
                           style={{ background: palette.bg, transitionDelay: `${idx * 60}ms` }}
                         >
                           <div
@@ -867,18 +927,20 @@ export default function App() {
                           >
                             {String(stepNum).padStart(2, '0')}
                           </div>
-                          <div className="ph">
-                            <SiteImage
-                              src={card.image.trim() || '/placeholder.svg'}
-                              alt={card.imageAlt || card.title || `Process step ${stepNum}`}
-                              width={600}
-                              height={480}
-                              loading="lazy"
-                            />
-                            <span className="ar" aria-hidden="true">
-                              <ArrowUpRight size={16} strokeWidth={1.75} />
-                            </span>
-                          </div>
+                          {showCardImg && (
+                            <div className="ph">
+                              <SiteImage
+                                src={rawCardImg || '/placeholder.svg'}
+                                alt={card.imageAlt || card.title || `Process step ${stepNum}`}
+                                width={600}
+                                height={480}
+                                loading="lazy"
+                              />
+                              <span className="ar" aria-hidden="true">
+                                <ArrowUpRight size={16} strokeWidth={1.75} />
+                              </span>
+                            </div>
+                          )}
                           <div className="pc-copy">
                             {card.title.trim() && <h3 className="an">{card.title}</h3>}
                             {card.description.trim() && (
@@ -904,7 +966,7 @@ export default function App() {
 
             {/* FAQ SECTION */}
             <section className="wrap faq rv cv-section" id="faq">
-              <div className="l">
+              <div className={`l ${!showFaqImg1 ? 'no-faq-img' : ''}`}>
                 <div>
                   <Eyebrow label="FAQ" />
                   {faqWords.length > 0 && (
@@ -918,27 +980,31 @@ export default function App() {
                     <p className="s">{details.faq.description}</p>
                   )}
                 </div>
-                <div className="ph">
-                  <SiteImage
-                    src={details.faq.image1.trim() || '/placeholder.svg'}
-                    alt={details.faq.image1Alt || 'FAQ detail photo one'}
-                    width={600}
-                    height={550}
-                    loading="lazy"
-                  />
-                </div>
+                {showFaqImg1 && (
+                  <div className="ph">
+                    <SiteImage
+                      src={rawFaqImg1 || '/placeholder.svg'}
+                      alt={details.faq.image1Alt || 'FAQ detail photo one'}
+                      width={600}
+                      height={550}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
               </div>
 
               <div className="r">
-                <div className="ph">
-                  <SiteImage
-                    src={details.faq.image2.trim() || '/placeholder.svg'}
-                    alt={details.faq.image2Alt || 'FAQ detail photo two'}
-                    width={600}
-                    height={340}
-                    loading="lazy"
-                  />
-                </div>
+                {showFaqImg2 && (
+                  <div className="ph">
+                    <SiteImage
+                      src={rawFaqImg2 || '/placeholder.svg'}
+                      alt={details.faq.image2Alt || 'FAQ detail photo two'}
+                      width={600}
+                      height={340}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
 
                 {faqItems.map((item, idx) => {
                   const isOpen = openFaq === idx;
@@ -972,8 +1038,6 @@ export default function App() {
                 })}
               </div>
             </section>
-
-            <div className="section-divider" aria-hidden="true" />
 
             {/* 5) FIND US ON GOOGLE MAPS */}
             <MapSection />
@@ -1012,26 +1076,22 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="cols">
-                <div>
-                  {details.footer.serviceArea.trim() && (
-                    <>
+              {visibleFooterCols > 0 && (
+                <div className={`cols cols-${visibleFooterCols}`}>
+                  {hasServiceAreaCol && (
+                    <div>
                       <h5>SERVICE AREA</h5>
                       {details.footer.serviceArea}
-                    </>
+                    </div>
                   )}
-                </div>
-                <div>
-                  {details.footer.about.trim() && (
-                    <>
+                  {hasAboutCol && (
+                    <div>
                       <h5>ABOUT</h5>
                       {details.footer.about}
-                    </>
+                    </div>
                   )}
-                </div>
-                <div>
-                  {(footerEmailHref || footerPhoneHref) && (
-                    <>
+                  {hasContactCol && (
+                    <div>
                       <h5>CONTACT</h5>
                       {footerEmail && footerEmailHref && (
                         <>
@@ -1044,16 +1104,16 @@ export default function App() {
                           {footerPhone}
                         </a>
                       )}
-                    </>
+                    </div>
                   )}
                 </div>
-              </div>
+              )}
 
               <div className="foot">
                 <a
                   className="logo-link"
                   href="#home"
-                  aria-label={`${details.businessName.trim() || 'Business'} Home`}
+                  aria-label={`${effectiveBusinessName} Home`}
                 >
                   <BrandLogo
                     variant="footer"
@@ -1067,20 +1127,22 @@ export default function App() {
                   <a href="#home">Home</a>
                   <a href="#services">Services</a>
                   <a href="#about">About</a>
-                  <a
-                    href="#/our-works"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      openOurWorks();
-                    }}
-                  >
-                    Our Works
-                  </a>
+                  {showOurWorksLink && (
+                    <a
+                      href="#/our-works"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openOurWorks();
+                      }}
+                    >
+                      Our Works
+                    </a>
+                  )}
                   <a href="#reviews">Reviews</a>
                   <a href="#contact">Contact</a>
                 </div>
                 <span className="foot-copy">
-                  © {new Date().getFullYear()} {details.businessName.trim()}
+                  © {new Date().getFullYear()} {effectiveBusinessName}
                 </span>
               </div>
             </footer>

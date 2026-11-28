@@ -418,6 +418,24 @@ h1, h2, h3, h4, h5 {
   transform: scale(1.045);
 }
 
+.ph.is-abstract {
+  background: var(--oh-primary-pale-tint);
+  border: 1px solid var(--oh-primary-pale-border);
+}
+
+.oh-abstract-graphic {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+.oh-abstract-graphic svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 /* 3 Clip-path reveals max across the entire page */
 .clip-reveal-left {
   clip-path: inset(0 100% 0 0);
@@ -919,6 +937,15 @@ nav.main-nav.scrolled .nav-progress-track {
   transform: translateX(0);
 }
 
+.collage-wrap.no-overlap {
+  padding-bottom: 0;
+  padding-right: 0;
+}
+
+.collage-wrap.no-overlap .collage-main {
+  width: 100%;
+}
+
 .exp-badge {
   position: absolute;
   left: -14px;
@@ -1088,6 +1115,11 @@ nav.main-nav.scrolled .nav-progress-track {
   font-size: 16px;
   color: var(--mut);
   line-height: 1.65;
+}
+
+.about.no-secondary .txt {
+  top: 15%;
+  width: 31%;
 }
 
 .stat b {
@@ -1504,6 +1536,13 @@ nav.main-nav.scrolled .nav-progress-track {
   font-size: 16px;
   line-height: 1.6;
   color: var(--mut);
+}
+
+.pc.pc-no-image {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  min-height: 0;
+  gap: 14px;
 }
 
 /* 2) REAL REVIEWS SECTION: INFINITE RIGHT-TO-LEFT MARQUEE */
@@ -2405,6 +2444,11 @@ nav.main-nav.scrolled .nav-progress-track {
   box-shadow: var(--shadow-layer);
 }
 
+.faq .l.no-faq-img {
+  min-height: 0;
+  justify-content: flex-start;
+}
+
 .q {
   border-bottom: 1px solid #e6e6e6;
   padding: 22px 0;
@@ -2641,6 +2685,14 @@ nav.main-nav.scrolled .nav-progress-track {
   font-size: 16px;
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.92);
+}
+
+.cols.cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.cols.cols-1 {
+  grid-template-columns: 1fr;
 }
 
 .cols h5 {
@@ -3084,10 +3136,16 @@ nav.main-nav.scrolled .nav-progress-track {
     grid-template-columns: 1fr;
   }
 
-  .cols {
+  .cols,
+  .cols.cols-2,
+  .cols.cols-1 {
     padding-left: 0;
     grid-template-columns: 1fr;
     margin-top: 48px;
+  }
+
+  .collage-wrap.no-overlap .collage-main {
+    width: 100%;
   }
 
   .foot {
@@ -3124,6 +3182,11 @@ nav.main-nav.scrolled .nav-progress-track {
     opacity: 1;
     transform: none;
     grid-template-columns: 0.8fr 1.25fr;
+  }
+
+  .proc-steps-col .pc.pc-no-image {
+    grid-template-columns: 1fr;
+    min-height: 0;
   }
 
   .our-works-page {
@@ -3400,6 +3463,10 @@ body.lightbox-open .voice-widget-root {
   flex-direction: column;
   justify-content: center;
   padding: 4px 4px 2px 0;
+}
+
+.voice-launcher-card.no-avatar .voice-launcher-body {
+  padding: 4px 36px 4px 4px;
 }
 
 .voice-online-row {

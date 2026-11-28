@@ -1,7 +1,8 @@
 import React from 'react';
 import { ArrowUpRight, Award, Building2, Clock, ShieldCheck } from 'lucide-react';
 import { AnimatedHeading, Eyebrow, SiteImage } from './ui/SectionHeading';
-import { useSiteConfig } from '../context/SiteConfigContext';
+import { AbstractThemeGraphic } from './ui/AbstractThemeGraphic';
+import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
 
 const CARD_ICONS = [Award, Building2, Clock, ShieldCheck];
 
@@ -16,9 +17,11 @@ function computeBusinessHeadingStyle(text: string): React.CSSProperties | undefi
 
 export const AboutUsSection: React.FC = () => {
   const { details } = useSiteConfig();
+  const isHosted = useIsHosted();
   const { about } = details;
 
-  const highlightName = about.headingHighlight.trim() || details.businessName.trim();
+  const effectiveBusinessName = details.businessName.trim() || 'Your business name';
+  const highlightName = about.headingHighlight.trim() || effectiveBusinessName;
   const highlightWords = highlightName.split(/\s+/).filter(Boolean);
 
   const visibleCards = about.cards
@@ -26,8 +29,12 @@ export const AboutUsSection: React.FC = () => {
     .slice(0, 4);
 
   const hasBadge = Boolean(about.badgeValue.trim() || about.badgeLabel.trim());
-  const mainSrc = about.mainImage.trim() || '/placeholder.svg';
-  const secondarySrc = about.secondaryImage.trim() || '/placeholder.svg';
+  const rawMain = about.mainImage.trim();
+  const rawSecondary = about.secondaryImage.trim();
+  const showAbstractMain = isHosted && !rawMain;
+  const showSecondary = !isHosted || Boolean(rawSecondary);
+  const mainSrc = rawMain || '/placeholder.svg';
+  const secondarySrc = rawSecondary || '/placeholder.svg';
 
   const paragraphs = about.description
     .split(/\n+/)
@@ -38,7 +45,7 @@ export const AboutUsSection: React.FC = () => {
     <section className="wrap about-us rv cv-section" id="about">
       <div className="about-us-grid">
         {/* Left: Photo Collage */}
-        <div className="collage-wrap">
+        <div className={`collage-wrap ${!showSecondary ? 'no-overlap' : ''}`}>
           {hasBadge && (
             <div className="exp-badge">
               {about.badgeValue.trim() && (
@@ -48,25 +55,31 @@ export const AboutUsSection: React.FC = () => {
             </div>
           )}
 
-          <div className="ph collage-main clip-reveal-left">
-            <SiteImage
-              src={mainSrc}
-              alt={about.mainImageAlt || `${highlightName} primary image`}
-              width={900}
-              height={1020}
-              loading="lazy"
-            />
+          <div className={`ph collage-main clip-reveal-left ${showAbstractMain ? 'is-abstract' : ''}`}>
+            {showAbstractMain ? (
+              <AbstractThemeGraphic variant="about" />
+            ) : (
+              <SiteImage
+                src={mainSrc}
+                alt={about.mainImageAlt || `${highlightName} primary image`}
+                width={900}
+                height={1020}
+                loading="lazy"
+              />
+            )}
           </div>
 
-          <div className="ph collage-overlap">
-            <SiteImage
-              src={secondarySrc}
-              alt={about.secondaryImageAlt || `${highlightName} secondary image`}
-              width={700}
-              height={490}
-              loading="lazy"
-            />
-          </div>
+          {showSecondary && (
+            <div className="ph collage-overlap">
+              <SiteImage
+                src={secondarySrc}
+                alt={about.secondaryImageAlt || `${highlightName} secondary image`}
+                width={700}
+                height={490}
+                loading="lazy"
+              />
+            </div>
+          )}
         </div>
 
         {/* Right: Copy + Highlight Cards + CTA Pill */}
