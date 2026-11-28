@@ -1,0 +1,8 @@
+{
+  "name": "Remix RSM Plumbing and Heating Ltd",
+  "description": "Oil and gas boilers, heat pumps, leak detection, power flushing and bathroom renovations. 24/7 emergency cover. Based in Clongall, Edenderry, Co. Offaly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
