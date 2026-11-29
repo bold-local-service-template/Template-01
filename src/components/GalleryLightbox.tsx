@@ -198,6 +198,11 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
             alt={currentItem.alt}
             style={{ transform: `scale(${zoomScale})` }}
             onDoubleClick={() => setZoomScale((prev) => (prev > 1 ? 1 : 2))}
+            onError={(e) => {
+              if (!e.currentTarget.src.endsWith('/placeholder.svg')) {
+                e.currentTarget.src = '/placeholder.svg';
+              }
+            }}
           />
         </div>
 
@@ -227,7 +232,17 @@ export const GalleryLightbox: React.FC<GalleryLightboxProps> = ({
                 aria-label={`Open photo ${idx + 1}: ${item.alt}`}
                 aria-current={idx === activeIndex ? 'true' : undefined}
               >
-                <img src={item.src} alt="" loading="lazy" decoding="async" />
+                <img
+                  src={item.src}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  onError={(e) => {
+                    if (!e.currentTarget.src.endsWith('/placeholder.svg')) {
+                      e.currentTarget.src = '/placeholder.svg';
+                    }
+                  }}
+                />
               </button>
             ))}
           </div>

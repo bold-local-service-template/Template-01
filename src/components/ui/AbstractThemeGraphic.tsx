@@ -1,6 +1,6 @@
 import React, { useId } from 'react';
 
-export type AbstractGraphicVariant = 'hero' | 'about' | 'crafted' | 'service';
+export type AbstractGraphicVariant = 'hero' | 'about' | 'crafted' | 'service' | 'map';
 
 interface AbstractThemeGraphicProps {
   variant: AbstractGraphicVariant;
@@ -137,6 +137,68 @@ export const AbstractThemeGraphic: React.FC<AbstractThemeGraphicProps> = ({
             strokeWidth="2"
           />
           <circle cx="660" cy="790" r="220" fill="var(--oh-primary-light)" fillOpacity="0.24" />
+        </svg>
+      </div>
+    );
+  }
+
+  if (variant === 'map') {
+    return (
+      <div className={`oh-abstract-graphic oh-abstract-map ${className}`} aria-hidden="true">
+        <svg viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id={gradId} x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="var(--oh-primary-pale-tint)" />
+              <stop offset="100%" stopColor="var(--oh-primary-pale)" />
+            </linearGradient>
+            <pattern id={stripeId} width="64" height="64" patternUnits="userSpaceOnUse">
+              <path
+                d="M 64 0 L 0 0 0 64"
+                fill="none"
+                stroke="var(--oh-primary-pale-border)"
+                strokeWidth="1.5"
+              />
+            </pattern>
+          </defs>
+          <rect width="800" height="560" fill={`url(#${gradId})`} />
+          <rect width="800" height="560" fill={`url(#${stripeId})`} />
+          <rect x="64" y="60" width="164" height="122" rx="18" fill="var(--oh-primary-soft-pink)" fillOpacity="0.28" />
+          <rect x="520" y="346" width="210" height="148" rx="22" fill="var(--oh-primary-soft-pink)" fillOpacity="0.26" />
+          <path
+            d="M -20 390 Q 240 270 430 280 T 830 140"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="18"
+            strokeLinecap="round"
+            strokeOpacity="0.88"
+          />
+          <path
+            d="M -20 155 Q 290 215 500 120 T 830 210"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="12"
+            strokeLinecap="round"
+            strokeOpacity="0.72"
+          />
+          <path
+            d="M 275 -20 Q 320 240 265 580"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="14"
+            strokeLinecap="round"
+            strokeOpacity="0.82"
+          />
+          <path
+            d="M 555 -20 Q 490 290 615 580"
+            fill="none"
+            stroke="#ffffff"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeOpacity="0.65"
+          />
+          <circle cx="400" cy="276" r="68" fill="var(--oh-primary)" fillOpacity="0.14" />
+          <circle cx="400" cy="276" r="38" fill="var(--oh-primary)" fillOpacity="0.24" />
+          <circle cx="400" cy="276" r="14" fill="var(--oh-primary)" stroke="#ffffff" strokeWidth="5" />
         </svg>
       </div>
     );

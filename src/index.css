@@ -2618,6 +2618,16 @@ nav.main-nav.scrolled .nav-progress-track {
   grid-template-columns: 1fr;
 }
 
+.map-frame-wrap.is-placeholder {
+  background: var(--oh-primary-pale-tint);
+  min-height: 430px;
+}
+
+.map-frame-wrap.is-placeholder .oh-abstract-graphic {
+  position: absolute;
+  inset: 0;
+}
+
 .map-red-tint {
   position: absolute;
   inset: 0;
@@ -3955,6 +3965,22 @@ body.lightbox-open .voice-widget-root {
   overflow: auto;
   font-size: 11px;
   white-space: pre-wrap;
+}
+
+.concept-notice {
+  margin: 0 3% 20px;
+  padding: 6px 16px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mut);
+  opacity: 0.78;
+}
+
+@media (max-width: 860px) {
+  .concept-notice {
+    margin-bottom: 84px;
+  }
 }
 
 

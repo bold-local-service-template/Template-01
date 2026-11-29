@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2, Mic, MicOff, Phone, PhoneOff, X } from 'lucide-react';
-import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
+import { useSiteConfig } from '../context/SiteConfigContext';
 import { buildTelHref } from '../lib/ohConfig';
 
 type VoiceStatus = 'idle' | 'connecting' | 'connected' | 'error';
@@ -64,7 +64,6 @@ function base64Pcm16ToFloat32(base64: string): Float32Array {
 
 export const VoiceExpertWidget: React.FC = () => {
   const { details } = useSiteConfig();
-  const isHosted = useIsHosted();
   const [launcherDismissed, setLauncherDismissed] = useState(false);
   const [voiceModalOpen, setVoiceModalOpen] = useState(false);
   const [status, setStatus] = useState<VoiceStatus>('idle');
@@ -72,6 +71,7 @@ export const VoiceExpertWidget: React.FC = () => {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [transcriptLine, setTranscriptLine] = useState<string>('');
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   const wsRef = useRef<WebSocket | null>(null);
   const inputCtxRef = useRef<AudioContext | null>(null);
@@ -89,11 +89,15 @@ export const VoiceExpertWidget: React.FC = () => {
     details.voiceWidget.businessNameLine.trim() || effectiveBusinessName;
   const roleLabelLine = details.voiceWidget.roleLabelLine.trim() || 'Team Expert';
   const rawAvatar = details.voiceWidget.avatarImage.trim();
-  const showAvatar = !isHosted || Boolean(rawAvatar);
-  const avatarSrc = rawAvatar || '/placeholder.svg';
+  const showAvatar = Boolean(rawAvatar);
+  const avatarSrc = avatarFailed && rawAvatar !== '/placeholder.svg' ? '/placeholder.svg' : rawAvatar;
   const avatarAlt = details.voiceWidget.avatarAlt.trim() || roleLabelLine;
   const fallbackPhone = details.header.phoneNumber.trim();
   const fallbackTelHref = buildTelHref(details.header.phoneLink, fallbackPhone);
+
+  useEffect(() => {
+    setAvatarFailed(false);
+  }, [rawAvatar]);
 
   useEffect(() => {
     isMutedRef.current = isMuted;
@@ -414,7 +418,12 @@ export const VoiceExpertWidget: React.FC = () => {
             <div className="voice-chat-identity">
               {showAvatar && (
                 <div className="voice-chat-avatar-wrap">
-                  <img src={avatarSrc} alt={avatarAlt} className="voice-chat-avatar" />
+                  <img
+                    src={avatarSrc}
+                    alt={avatarAlt}
+                    className="voice-chat-avatar"
+                    onError={() => setAvatarFailed(true)}
+                  />
                   <span className="voice-chat-avatar-dot" aria-hidden="true" />
                 </div>
               )}
@@ -524,7 +533,12 @@ export const VoiceExpertWidget: React.FC = () => {
 
         {showAvatar && (
           <div className="voice-launcher-photo-wrap">
-            <img src={avatarSrc} alt={avatarAlt} className="voice-launcher-photo" />
+            <img
+              src={avatarSrc}
+              alt={avatarAlt}
+              className="voice-launcher-photo"
+              onError={() => setAvatarFailed(true)}
+            />
           </div>
         )}
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowUpRight, Award, Building2, Clock, ShieldCheck } from 'lucide-react';
 import { AnimatedHeading, Eyebrow, SiteImage } from './ui/SectionHeading';
 import { AbstractThemeGraphic } from './ui/AbstractThemeGraphic';
-import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 const CARD_ICONS = [Award, Building2, Clock, ShieldCheck];
 
@@ -17,7 +17,6 @@ function computeBusinessHeadingStyle(text: string): React.CSSProperties | undefi
 
 export const AboutUsSection: React.FC = () => {
   const { details } = useSiteConfig();
-  const isHosted = useIsHosted();
   const { about } = details;
 
   const effectiveBusinessName = details.businessName.trim() || 'Your business name';
@@ -31,8 +30,8 @@ export const AboutUsSection: React.FC = () => {
   const hasBadge = Boolean(about.badgeValue.trim() || about.badgeLabel.trim());
   const rawMain = about.mainImage.trim();
   const rawSecondary = about.secondaryImage.trim();
-  const showAbstractMain = isHosted && !rawMain;
-  const showSecondary = !isHosted || Boolean(rawSecondary);
+  const showAbstractMain = !rawMain;
+  const showSecondary = Boolean(rawSecondary);
   const mainSrc = rawMain || '/placeholder.svg';
   const secondarySrc = rawSecondary || '/placeholder.svg';
 

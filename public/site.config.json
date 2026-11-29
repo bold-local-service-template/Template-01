@@ -10,8 +10,8 @@
     "hero": {
       "title": "",
       "description": "Reliable service and quality workmanship for homes and businesses. Get in touch with our team to discuss your next project.",
-      "image": "/placeholder.svg",
-      "imageAlt": "Service engineer at work"
+      "image": "/gallery/boilers-01-featured.jpg",
+      "imageAlt": "Condensing boiler and copper heating pipework"
     },
     "ticker": {
       "items": [
@@ -27,14 +27,14 @@
       "line1": "Customer Support,",
       "businessNameLine": "",
       "roleLabelLine": "Team Expert",
-      "avatarImage": "/placeholder.svg",
-      "avatarAlt": "Team expert portrait"
+      "avatarImage": "/gallery/pipework-soldering.jpg",
+      "avatarAlt": "Team specialist working on copper pipework"
     },
     "about": {
       "headingHighlight": "",
       "description": "We deliver dependable work for residential and commercial clients, focusing on clear communication, lasting quality, and careful attention to detail from start to finish.",
-      "badgeValue": "",
-      "badgeLabel": "",
+      "badgeValue": "10+",
+      "badgeLabel": "Years Experience",
       "cards": [
         {
           "title": "Dedicated Team",
@@ -53,18 +53,22 @@
           "description": "Trusted products chosen for lasting results."
         }
       ],
-      "mainImage": "/placeholder.svg",
-      "mainImageAlt": "Team member inspecting equipment",
-      "secondaryImage": "/placeholder.svg",
-      "secondaryImageAlt": "Tools and components on workbench"
+      "mainImage": "/gallery/heatpump-garden.jpg",
+      "mainImageAlt": "Outdoor air-to-water heat pump installation",
+      "secondaryImage": "/gallery/pipework-soldering.jpg",
+      "secondaryImageAlt": "Precision copper pipework brazing"
     },
     "builtToLast": {
       "description": "From routine maintenance to full installations, our team focuses on dependable results, tidy workmanship, and systems built to perform.",
-      "mainImage": "/placeholder.svg",
-      "mainImageAlt": "Completed installation work",
-      "secondaryImage": "/placeholder.svg",
-      "secondaryImageAlt": "Exterior equipment unit",
-      "stats": []
+      "mainImage": "/gallery/boilers-02-featured.jpg",
+      "mainImageAlt": "Commercial boiler and stainless flue pipework",
+      "secondaryImage": "/gallery/heatpump-ecodan.jpg",
+      "secondaryImageAlt": "Air-source heat pump condenser unit",
+      "stats": [
+        { "value": "10+", "label": "Years Experience" },
+        { "value": "350+", "label": "Projects Completed" },
+        { "value": "24/7", "label": "Emergency Cover" }
+      ]
     },
     "whatWeDo": {
       "description": "Every project is handled with care by our experienced team, from initial assessment through to final handover.",
@@ -76,12 +80,12 @@
         "Service Option Five",
         "Service Option Six"
       ],
-      "image1": "/placeholder.svg",
-      "image1Alt": "Service detail photo one",
-      "image2": "/placeholder.svg",
-      "image2Alt": "Service detail photo two",
-      "image3": "/placeholder.svg",
-      "image3Alt": "Service detail photo three"
+      "image1": "/gallery/bathroom-01-featured.jpg",
+      "image1Alt": "Walk-in glass shower and tiled bathroom",
+      "image2": "/gallery/manifold-ufh.jpg",
+      "image2Alt": "Underfloor heating manifold installation",
+      "image3": "/gallery/boiler-plant-room.jpg",
+      "image3Alt": "Boiler plant room with expansion vessel and manifolds"
     },
     "emergency": {
       "heading": "Need Urgent Help? Get In Touch.",
@@ -96,43 +100,75 @@
         {
           "title": "Survey & Assessment",
           "description": "Initial inspection so we understand your requirements clearly before quoting.",
-          "image": "/placeholder.svg",
-          "imageAlt": "Initial site assessment"
+          "image": "/gallery/shower-first-fix.jpg",
+          "imageAlt": "Initial site inspection and plumbing first fix"
         },
         {
           "title": "Clear Quote & Plan",
           "description": "Straightforward scope and fair pricing, scheduled around your timeframe.",
-          "image": "/placeholder.svg",
-          "imageAlt": "Project quote and planning"
+          "image": "/gallery/copper-fittings.jpg",
+          "imageAlt": "Copper plumbing fittings prepared for installation"
         },
         {
           "title": "Careful Installation",
           "description": "Neat workmanship from start to finish, tested thoroughly and left clean.",
-          "image": "/placeholder.svg",
-          "imageAlt": "Completed installation"
+          "image": "/gallery/pipe-risers.jpg",
+          "imageAlt": "Completed copper pipework risers installation"
         }
       ]
     },
     "reviews": {
       "headingHighlight": "Trusted",
-      "ratingScore": "",
-      "ratingCaption": "",
-      "items": []
+      "ratingScore": "4.9",
+      "ratingCaption": "Based on verified customer feedback",
+      "items": [
+        {
+          "author": "Sarah M.",
+          "quote": "Prompt response when our heating stopped working. Diagnosed cleanly, explained everything clearly, and left the room spotless.",
+          "rating": 5
+        },
+        {
+          "author": "David K.",
+          "quote": "Neat pipework and a very tidy boiler upgrade from start to finish. Arrived right on time and kept to the agreed quote.",
+          "rating": 5
+        },
+        {
+          "author": "Claire O.",
+          "quote": "Clear communication throughout our bathroom renovation and underfloor heating install. Very pleased with the finish.",
+          "rating": 5
+        },
+        {
+          "author": "Mark B.",
+          "quote": "Dependable team who located and repaired a hidden leak with minimal disruption. Fair pricing and quality workmanship.",
+          "rating": 5
+        }
+      ]
     },
-    "certifications": [],
+    "certifications": [
+      "Certification badge",
+      "Certification badge",
+      "Certification badge"
+    ],
     "ourWork": {
-      "description": "Recent projects completed by our team across residential and commercial properties.",
+      "description": "Real Jobs From Our Own Team: Boilers, Heat Pumps, Leak Detection And Pipework.",
       "buttonLabel": "View All Works",
       "buttonLink": "#/our-works",
       "galleryImages": [
-        { "src": "/placeholder.svg", "alt": "Project photo 1" },
-        { "src": "/placeholder.svg", "alt": "Project photo 2" },
-        { "src": "/placeholder.svg", "alt": "Project photo 3" },
-        { "src": "/placeholder.svg", "alt": "Project photo 4" },
-        { "src": "/placeholder.svg", "alt": "Project photo 5" },
-        { "src": "/placeholder.svg", "alt": "Project photo 6" },
-        { "src": "/placeholder.svg", "alt": "Project photo 7" },
-        { "src": "/placeholder.svg", "alt": "Project photo 8" }
+        { "src": "/gallery/bathroom-01-featured.jpg", "alt": "Walk-in glass shower and tiled bathroom installation" },
+        { "src": "/gallery/boilers-01-featured.jpg", "alt": "Wall-hung condensing boiler with copper pipework" },
+        { "src": "/gallery/boiler-plant-room.jpg", "alt": "Boiler system with expansion vessel and heating manifolds" },
+        { "src": "/gallery/manifold-ufh.jpg", "alt": "Stainless steel underfloor heating manifold" },
+        { "src": "/gallery/heatpump-garden.jpg", "alt": "Outdoor air-to-water heat pump unit" },
+        { "src": "/gallery/heatpump-mitsubishi.jpg", "alt": "Wall-mounted air-source heat pump condenser" },
+        { "src": "/gallery/pipework-soldering.jpg", "alt": "Precision copper pipe brazing and jointing" },
+        { "src": "/gallery/manifold-framing.jpg", "alt": "First-fix underfloor heating pipework manifold" },
+        { "src": "/gallery/boilers-02-featured.jpg", "alt": "Commercial boiler and stainless flue pipework" },
+        { "src": "/gallery/bathroom-02.jpg", "alt": "Tiled marble bathroom vanity and shower enclosure" },
+        { "src": "/gallery/heatpump-ecodan.jpg", "alt": "Outdoor heat pump fan condenser close-up" },
+        { "src": "/gallery/heatpump-nibe.jpg", "alt": "High-efficiency air-source heat pump unit" },
+        { "src": "/gallery/shower-first-fix.jpg", "alt": "Tiled shower enclosure and recessed niche first fix" },
+        { "src": "/gallery/copper-fittings.jpg", "alt": "Copper reducing tees and plumbing fittings" },
+        { "src": "/gallery/pipe-risers.jpg", "alt": "Twin vertical copper pipe risers through masonry" }
       ]
     },
     "quote": {
@@ -162,10 +198,10 @@
           "answer": "Yes. Our team supports homeowners as well as commercial and industrial clients."
         }
       ],
-      "image1": "/placeholder.svg",
-      "image1Alt": "Team member working on site",
-      "image2": "/placeholder.svg",
-      "image2Alt": "Equipment close-up"
+      "image1": "/gallery/bathroom-02.jpg",
+      "image1Alt": "Finished bathroom vanity and tiled shower",
+      "image2": "/gallery/heatpump-mitsubishi.jpg",
+      "image2Alt": "External heat pump condenser unit"
     },
     "findUs": {
       "mapQuery": "",
@@ -181,6 +217,10 @@
       "contactPhone": "000 000 0000",
       "contactEmail": "contact@example.com",
       "logoImage": ""
+    },
+    "meta": {
+      "showConceptNotice": true,
+      "conceptNotice": "Concept website preview prepared for illustration. Text, images, and contact details can be customised before launch."
     }
   },
   "theme": {

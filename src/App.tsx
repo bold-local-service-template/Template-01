@@ -615,24 +615,24 @@ export default function App() {
   const headerTel = buildTelHref(details.header.phoneLink, headerPhone);
 
   const rawHeroImg = details.hero.image.trim();
-  const showAbstractHero = isHosted && !rawHeroImg;
+  const showAbstractHero = !rawHeroImg;
 
   const builtStats = details.builtToLast.stats
     .filter((s) => s.value.trim() || s.label.trim())
     .slice(0, 3);
   const rawBuiltMain = details.builtToLast.mainImage.trim();
   const rawBuiltSecondary = details.builtToLast.secondaryImage.trim();
-  const showAbstractBuiltMain = isHosted && !rawBuiltMain;
-  const showBuiltSecondary = !isHosted || Boolean(rawBuiltSecondary);
+  const showAbstractBuiltMain = !rawBuiltMain;
+  const showBuiltSecondary = Boolean(rawBuiltSecondary);
 
   const whatServices = details.whatWeDo.services.map((s) => s.trim()).filter(Boolean);
   const highlightServiceIdx = whatServices.length >= 4 ? 3 : Math.floor(whatServices.length / 2);
   const rawWhatImg1 = details.whatWeDo.image1.trim();
   const rawWhatImg2 = details.whatWeDo.image2.trim();
   const rawWhatImg3 = details.whatWeDo.image3.trim();
-  const showAbstractWhat1 = isHosted && !rawWhatImg1;
-  const showWhat2 = !isHosted || Boolean(rawWhatImg2);
-  const showWhat3 = !isHosted || Boolean(rawWhatImg3);
+  const showAbstractWhat1 = !rawWhatImg1;
+  const showWhat2 = Boolean(rawWhatImg2);
+  const showWhat3 = Boolean(rawWhatImg3);
 
   const processCards = details.process.cards
     .filter((c) => c.title.trim() || c.description.trim())
@@ -643,11 +643,11 @@ export default function App() {
   const faqHighlight = faqWords[faqWords.length - 1] || '';
   const rawFaqImg1 = details.faq.image1.trim();
   const rawFaqImg2 = details.faq.image2.trim();
-  const showFaqImg1 = !isHosted || Boolean(rawFaqImg1);
-  const showFaqImg2 = !isHosted || Boolean(rawFaqImg2);
+  const showFaqImg1 = Boolean(rawFaqImg1);
+  const showFaqImg2 = Boolean(rawFaqImg2);
 
   const hasGalleryImages = details.ourWork.galleryImages.some((img) => img.src.trim() !== '');
-  const showOurWorksLink = !isHosted || hasGalleryImages;
+  const showOurWorksLink = hasGalleryImages;
 
   const closingHighlight = details.footer.closingHighlight.trim() || 'services';
   const closingWords = closingHighlight.split(/\s+/).filter(Boolean);
@@ -911,7 +911,7 @@ export default function App() {
                       const stepNum = idx + 1;
                       const palette = PROCESS_PALETTES[idx % PROCESS_PALETTES.length];
                       const rawCardImg = card.image.trim();
-                      const showCardImg = !isHosted || Boolean(rawCardImg);
+                      const showCardImg = Boolean(rawCardImg);
                       return (
                         <div
                           key={`${card.title}-${stepNum}`}
@@ -1147,6 +1147,12 @@ export default function App() {
               </div>
             </footer>
           </main>
+        )}
+
+        {details.meta.showConceptNotice && details.meta.conceptNotice.trim() && (
+          <div className="concept-notice" role="note">
+            {details.meta.conceptNotice.trim()}
+          </div>
         )}
 
         <MobileStickyBar

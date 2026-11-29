@@ -141,9 +141,12 @@ export const SiteImage: React.FC<SiteImageProps> = ({
 }) => {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const effectiveSrc = failed && src !== '/placeholder.svg' ? '/placeholder.svg' : src;
 
   useEffect(() => {
     setLoaded(false);
+    setFailed(false);
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setLoaded(true);
     }
@@ -152,7 +155,7 @@ export const SiteImage: React.FC<SiteImageProps> = ({
   return (
     <img
       ref={imgRef}
-      src={src}
+      src={effectiveSrc}
       decoding="async"
       {...rest}
       className={`site-fade-img ${loaded ? 'is-loaded' : ''} ${className}`}
@@ -161,6 +164,11 @@ export const SiteImage: React.FC<SiteImageProps> = ({
         onLoad?.(e);
       }}
       onError={(e) => {
+        if (!failed && src !== '/placeholder.svg') {
+          setFailed(true);
+        } else {
+          setLoaded(true);
+        }
         onError?.(e);
       }}
     />

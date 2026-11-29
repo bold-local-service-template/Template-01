@@ -15,6 +15,7 @@ export const OurWorksPage: React.FC<OurWorksPageProps> = ({ onBackHome }) => {
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [loadedIndices, setLoadedIndices] = useState<Record<number, boolean>>({});
+  const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
   const triggerElRef = useRef<HTMLButtonElement | null>(null);
 
   const validPhotos = ourWork.galleryImages
@@ -83,7 +84,7 @@ export const OurWorksPage: React.FC<OurWorksPageProps> = ({ onBackHome }) => {
                   aria-label={`View photo: ${item.alt}`}
                 >
                   <img
-                    src={item.src}
+                    src={failedIndices[idx] ? '/placeholder.svg' : item.src}
                     alt={item.alt}
                     width={800}
                     height={1000}
@@ -93,6 +94,10 @@ export const OurWorksPage: React.FC<OurWorksPageProps> = ({ onBackHome }) => {
                     onLoad={() =>
                       setLoadedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
                     }
+                    onError={() => {
+                      setFailedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+                      setLoadedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+                    }}
                   />
 
                   <div className="work-card-overlay" aria-hidden="true" />

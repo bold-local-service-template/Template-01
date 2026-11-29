@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { ArrowUpRight, Camera } from 'lucide-react';
 import { AnimatedHeading, Eyebrow } from './ui/SectionHeading';
 import { GalleryLightbox } from './GalleryLightbox';
-import { useIsHosted, useSiteConfig } from '../context/SiteConfigContext';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 interface OurWorkSectionProps {
   onOpenOurWorks: () => void;
@@ -21,11 +21,11 @@ const BENTO_SLOT_CLASSES = [
 
 export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }) => {
   const { details } = useSiteConfig();
-  const isHosted = useIsHosted();
   const { ourWork } = details;
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [loadedIndices, setLoadedIndices] = useState<Record<number, boolean>>({});
+  const [failedIndices, setFailedIndices] = useState<Record<number, boolean>>({});
   const triggerElRef = useRef<HTMLButtonElement | null>(null);
 
   const validPhotos = ourWork.galleryImages
@@ -33,7 +33,7 @@ export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }
     .map((img) => ({ src: img.src.trim(), alt: img.alt.trim() || 'Project photo' }));
   const featuredPhotos = validPhotos.slice(0, 8);
 
-  if (isHosted && validPhotos.length === 0) {
+  if (validPhotos.length === 0) {
     return null;
   }
 
@@ -118,7 +118,7 @@ export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }
                 aria-label={`View photo: ${item.alt}`}
               >
                 <img
-                  src={item.src}
+                  src={failedIndices[idx] ? '/placeholder.svg' : item.src}
                   alt={item.alt}
                   width={800}
                   height={1000}
@@ -128,6 +128,10 @@ export const OurWorkSection: React.FC<OurWorkSectionProps> = ({ onOpenOurWorks }
                   onLoad={() =>
                     setLoadedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
                   }
+                  onError={() => {
+                    setFailedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+                    setLoadedIndices((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }));
+                  }}
                 />
 
                 <div className="work-card-overlay" aria-hidden="true" />

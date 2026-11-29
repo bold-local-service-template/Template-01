@@ -67,7 +67,7 @@ export function isValidPhoneLinkValue(value: string): boolean {
 }
 
 type FieldRule = {
-  kind: 'string' | 'image' | 'url' | 'email' | 'phoneLink' | 'color' | 'rating';
+  kind: 'string' | 'image' | 'url' | 'email' | 'phoneLink' | 'color' | 'rating' | 'boolean';
   maxLength?: number;
 };
 
@@ -139,6 +139,8 @@ const LEAF_SCHEMA: Record<string, FieldRule> = {
   'details.footer.contactPhone': { kind: 'string', maxLength: 40 },
   'details.footer.contactEmail': { kind: 'email', maxLength: 160 },
   'details.footer.logoImage': { kind: 'image', maxLength: 500 },
+  'details.meta.showConceptNotice': { kind: 'boolean' },
+  'details.meta.conceptNotice': { kind: 'string', maxLength: 300 },
   'theme.colors.primary': { kind: 'color', maxLength: 16 },
 };
 
@@ -209,7 +211,16 @@ function validateValue(
   key: string,
   value: unknown,
   rule: FieldRule
-): { ok: true; value: string | number | undefined } | { ok: false; reason: string } {
+): { ok: true; value: string | number | boolean | undefined } | { ok: false; reason: string } {
+  if (rule.kind === 'boolean') {
+    if (typeof value === 'boolean') {
+      return { ok: true, value };
+    }
+    if (value === 'true') return { ok: true, value: true };
+    if (value === 'false') return { ok: true, value: false };
+    return { ok: false, reason: 'Expected boolean value' };
+  }
+
   if (rule.kind === 'rating') {
     if (value === undefined || value === null || value === '') {
       return { ok: true, value: undefined };
@@ -498,32 +509,6 @@ const HOSTED_CONTACT_KEYS = [
   'details.footer.contactEmail',
 ] as const;
 
-const HOSTED_IMAGE_KEYS = [
-  'details.header.logoImage',
-  'details.footer.logoImage',
-  'details.hero.image',
-  'details.voiceWidget.avatarImage',
-  'details.about.mainImage',
-  'details.about.secondaryImage',
-  'details.builtToLast.mainImage',
-  'details.builtToLast.secondaryImage',
-  'details.whatWeDo.image1',
-  'details.whatWeDo.image2',
-  'details.whatWeDo.image3',
-  'details.faq.image1',
-  'details.faq.image2',
-] as const;
-
-function getByPath(source: Record<string, unknown>, path: string): unknown {
-  const parts = path.split('.');
-  let curr: unknown = source;
-  for (const part of parts) {
-    if (typeof curr !== 'object' || curr === null) return undefined;
-    curr = (curr as Record<string, unknown>)[part];
-  }
-  return curr;
-}
-
 export function prepareHostedConfig(config: SiteConfig, applied: string[]): SiteConfig {
   const next = JSON.parse(JSON.stringify(config)) as SiteConfig;
   const appliedSet = new Set(applied);
@@ -533,35 +518,6 @@ export function prepareHostedConfig(config: SiteConfig, applied: string[]): Site
     if (!appliedSet.has(key)) {
       setByPath(record, key, '');
     }
-  }
-
-  for (const key of HOSTED_IMAGE_KEYS) {
-    const val = getByPath(record, key);
-    if (!appliedSet.has(key) || (typeof val === 'string' && val.trim() === '/placeholder.svg')) {
-      setByPath(record, key, '');
-    }
-  }
-
-  if (!appliedSet.has('details.process.cards')) {
-    next.details.process.cards = next.details.process.cards.map((card) => ({
-      ...card,
-      image: '',
-      imageAlt: '',
-    }));
-  } else {
-    next.details.process.cards = next.details.process.cards.map((card) => {
-      const img = card.image.trim();
-      return img === '/placeholder.svg' ? { ...card, image: '', imageAlt: '' } : card;
-    });
-  }
-
-  if (!appliedSet.has('details.ourWork.galleryImages')) {
-    next.details.ourWork.galleryImages = [];
-  } else {
-    next.details.ourWork.galleryImages = next.details.ourWork.galleryImages.filter((item) => {
-      const src = item.src.trim();
-      return src !== '' && src !== '/placeholder.svg';
-    });
   }
 
   return next;

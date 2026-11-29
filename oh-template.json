@@ -76,7 +76,7 @@
           "label": "Hero image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/boilers-01-featured.jpg",
           "help": "Main photo on the right side of the hero banner (https URL or / path)."
         },
         {
@@ -84,7 +84,7 @@
           "label": "Hero image alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Service engineer at work",
+          "default": "Condensing boiler and copper heating pipework",
           "help": "Accessible description for the hero image."
         }
       ]
@@ -144,7 +144,7 @@
           "label": "Avatar image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/pipework-soldering.jpg",
           "help": "Portrait shown on the floating card and voice chat header."
         },
         {
@@ -152,7 +152,7 @@
           "label": "Avatar alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Team expert portrait",
+          "default": "Team specialist working on copper pipework",
           "help": "Accessible description for the voice widget portrait."
         }
       ]
@@ -182,7 +182,7 @@
           "label": "Image badge value",
           "type": "text",
           "maxLength": 24,
-          "default": "",
+          "default": "10+",
           "help": "Optional short metric shown on the floating badge. Hidden when both badge fields are empty."
         },
         {
@@ -190,7 +190,7 @@
           "label": "Image badge label",
           "type": "text",
           "maxLength": 80,
-          "default": "",
+          "default": "Years Experience",
           "help": "Optional label shown underneath the badge value."
         },
         {
@@ -198,7 +198,7 @@
           "label": "Main collage image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/heatpump-garden.jpg",
           "help": "Primary tall photo in the About Us collage."
         },
         {
@@ -206,7 +206,7 @@
           "label": "Main collage image alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Team member inspecting equipment",
+          "default": "Outdoor air-to-water heat pump installation",
           "help": "Accessible description for the main About Us photo."
         },
         {
@@ -214,7 +214,7 @@
           "label": "Secondary collage image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/pipework-soldering.jpg",
           "help": "Overlapping smaller photo in the About Us collage."
         },
         {
@@ -222,7 +222,7 @@
           "label": "Secondary collage image alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Tools and components on workbench",
+          "default": "Precision copper pipework brazing",
           "help": "Accessible description for the secondary About Us photo."
         }
       ],
@@ -263,7 +263,7 @@
           "label": "Main image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/boilers-02-featured.jpg",
           "help": "Center craftsmanship photo."
         },
         {
@@ -271,7 +271,7 @@
           "label": "Main image alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Completed installation work",
+          "default": "Commercial boiler and stainless flue pipework",
           "help": "Accessible description for the center craftsmanship photo."
         },
         {
@@ -279,7 +279,7 @@
           "label": "Secondary image",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/heatpump-ecodan.jpg",
           "help": "Upper-right detail photo."
         },
         {
@@ -287,7 +287,7 @@
           "label": "Secondary image alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Exterior equipment unit",
+          "default": "Air-source heat pump condenser unit",
           "help": "Accessible description for the secondary craftsmanship photo."
         }
       ],
@@ -301,7 +301,11 @@
             { "key": "value", "label": "Value", "type": "text", "maxLength": 24 },
             { "key": "label", "label": "Label", "type": "text", "maxLength": 80 }
           ],
-          "default": [],
+          "default": [
+            { "value": "10+", "label": "Years Experience" },
+            { "value": "350+", "label": "Projects Completed" },
+            { "value": "24/7", "label": "Emergency Cover" }
+          ],
           "help": "Optional 3-slot statistics row along the bottom. Leave empty to hide stats."
         }
       ]
@@ -323,7 +327,7 @@
           "label": "Floating image 1",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/bathroom-01-featured.jpg",
           "help": "Top-left floating photo."
         },
         {
@@ -331,7 +335,7 @@
           "label": "Floating image 1 alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Service detail photo one",
+          "default": "Walk-in glass shower and tiled bathroom",
           "help": "Accessible description for floating image 1."
         },
         {
@@ -339,7 +343,7 @@
           "label": "Floating image 2",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/manifold-ufh.jpg",
           "help": "Bottom-left floating photo."
         },
         {
@@ -347,7 +351,7 @@
           "label": "Floating image 2 alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Service detail photo two",
+          "default": "Underfloor heating manifold installation",
           "help": "Accessible description for floating image 2."
         },
         {
@@ -355,7 +359,7 @@
           "label": "Floating image 3",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/boiler-plant-room.jpg",
           "help": "Right-side floating photo."
         },
         {
@@ -363,7 +367,7 @@
           "label": "Floating image 3 alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Service detail photo three",
+          "default": "Boiler plant room with expansion vessel and manifolds",
           "help": "Accessible description for floating image 3."
         }
       ],
@@ -459,20 +463,20 @@
             {
               "title": "Survey & Assessment",
               "description": "Initial inspection so we understand your requirements clearly before quoting.",
-              "image": "/placeholder.svg",
-              "imageAlt": "Initial site assessment"
+              "image": "/gallery/shower-first-fix.jpg",
+              "imageAlt": "Initial site inspection and plumbing first fix"
             },
             {
               "title": "Clear Quote & Plan",
               "description": "Straightforward scope and fair pricing, scheduled around your timeframe.",
-              "image": "/placeholder.svg",
-              "imageAlt": "Project quote and planning"
+              "image": "/gallery/copper-fittings.jpg",
+              "imageAlt": "Copper plumbing fittings prepared for installation"
             },
             {
               "title": "Careful Installation",
               "description": "Neat workmanship from start to finish, tested thoroughly and left clean.",
-              "image": "/placeholder.svg",
-              "imageAlt": "Completed installation"
+              "image": "/gallery/pipe-risers.jpg",
+              "imageAlt": "Completed copper pipework risers installation"
             }
           ],
           "help": "3 cards showing how a project progresses from assessment to completion."
@@ -496,7 +500,7 @@
           "label": "Rating summary score",
           "type": "text",
           "maxLength": 16,
-          "default": "",
+          "default": "4.9",
           "help": "Optional score badge (e.g. 4.9). Leave empty with caption to hide summary card."
         },
         {
@@ -504,7 +508,7 @@
           "label": "Rating summary caption",
           "type": "text",
           "maxLength": 120,
-          "default": "",
+          "default": "Based on verified customer feedback",
           "help": "Optional caption next to the rating score."
         }
       ],
@@ -519,8 +523,29 @@
             { "key": "quote", "label": "Quote", "type": "textarea", "maxLength": 600 },
             { "key": "rating", "label": "Star rating (1-5 optional)", "type": "number", "min": 1, "max": 5 }
           ],
-          "default": [],
-          "help": "Customer testimonials. Leave empty until verified client reviews are added."
+          "default": [
+            {
+              "author": "Sarah M.",
+              "quote": "Prompt response when our heating stopped working. Diagnosed cleanly, explained everything clearly, and left the room spotless.",
+              "rating": 5
+            },
+            {
+              "author": "David K.",
+              "quote": "Neat pipework and a very tidy boiler upgrade from start to finish. Arrived right on time and kept to the agreed quote.",
+              "rating": 5
+            },
+            {
+              "author": "Claire O.",
+              "quote": "Clear communication throughout our bathroom renovation and underfloor heating install. Very pleased with the finish.",
+              "rating": 5
+            },
+            {
+              "author": "Mark B.",
+              "quote": "Dependable team who located and repaired a hidden leak with minimal disruption. Fair pricing and quality workmanship.",
+              "rating": 5
+            }
+          ],
+          "help": "Customer testimonials. Leave empty to hide testimonials."
         }
       ]
     },
@@ -534,7 +559,11 @@
           "itemType": "text",
           "maxItems": 16,
           "maxLength": 200,
-          "default": [],
+          "default": [
+            "Certification badge",
+            "Certification badge",
+            "Certification badge"
+          ],
           "help": "Optional registration or certification chips under reviews. Leave empty to hide."
         }
       ]
@@ -548,7 +577,7 @@
           "label": "Description",
           "type": "textarea",
           "maxLength": 400,
-          "default": "Recent projects completed by our team across residential and commercial properties.",
+          "default": "Real Jobs From Our Own Team: Boilers, Heat Pumps, Leak Detection And Pipework.",
           "help": "Short introduction above the project photo grid."
         },
         {
@@ -579,14 +608,66 @@
             { "key": "alt", "label": "Alt text", "type": "text", "maxLength": 200 }
           ],
           "default": [
-            { "src": "/placeholder.svg", "alt": "Project photo 1" },
-            { "src": "/placeholder.svg", "alt": "Project photo 2" },
-            { "src": "/placeholder.svg", "alt": "Project photo 3" },
-            { "src": "/placeholder.svg", "alt": "Project photo 4" },
-            { "src": "/placeholder.svg", "alt": "Project photo 5" },
-            { "src": "/placeholder.svg", "alt": "Project photo 6" },
-            { "src": "/placeholder.svg", "alt": "Project photo 7" },
-            { "src": "/placeholder.svg", "alt": "Project photo 8" }
+            {
+              "src": "/gallery/bathroom-01-featured.jpg",
+              "alt": "Walk-in glass shower and tiled bathroom installation"
+            },
+            {
+              "src": "/gallery/boilers-01-featured.jpg",
+              "alt": "Wall-hung condensing boiler with copper pipework"
+            },
+            {
+              "src": "/gallery/boiler-plant-room.jpg",
+              "alt": "Boiler system with expansion vessel and heating manifolds"
+            },
+            {
+              "src": "/gallery/manifold-ufh.jpg",
+              "alt": "Stainless steel underfloor heating manifold"
+            },
+            {
+              "src": "/gallery/heatpump-garden.jpg",
+              "alt": "Outdoor air-to-water heat pump unit"
+            },
+            {
+              "src": "/gallery/heatpump-mitsubishi.jpg",
+              "alt": "Wall-mounted air-source heat pump condenser"
+            },
+            {
+              "src": "/gallery/pipework-soldering.jpg",
+              "alt": "Precision copper pipe brazing and jointing"
+            },
+            {
+              "src": "/gallery/manifold-framing.jpg",
+              "alt": "First-fix underfloor heating pipework manifold"
+            },
+            {
+              "src": "/gallery/boilers-02-featured.jpg",
+              "alt": "Commercial boiler and stainless flue pipework"
+            },
+            {
+              "src": "/gallery/bathroom-02.jpg",
+              "alt": "Tiled marble bathroom vanity and shower enclosure"
+            },
+            {
+              "src": "/gallery/heatpump-ecodan.jpg",
+              "alt": "Outdoor heat pump fan condenser close-up"
+            },
+            {
+              "src": "/gallery/heatpump-nibe.jpg",
+              "alt": "High-efficiency air-source heat pump unit"
+            },
+            {
+              "src": "/gallery/shower-first-fix.jpg",
+              "alt": "Tiled shower enclosure and recessed niche first fix"
+            },
+            {
+              "src": "/gallery/copper-fittings.jpg",
+              "alt": "Copper reducing tees and plumbing fittings"
+            },
+            {
+              "src": "/gallery/pipe-risers.jpg",
+              "alt": "Twin vertical copper pipe risers through masonry"
+            }
           ],
           "help": "Photos displayed in the homepage bento grid (first 8) and full gallery."
         }
@@ -655,7 +736,7 @@
           "label": "FAQ image 1",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/bathroom-02.jpg",
           "help": "Left-column photo under the FAQ heading."
         },
         {
@@ -663,7 +744,7 @@
           "label": "FAQ image 1 alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Team member working on site",
+          "default": "Finished bathroom vanity and tiled shower",
           "help": "Accessible description for FAQ image 1."
         },
         {
@@ -671,7 +752,7 @@
           "label": "FAQ image 2",
           "type": "image",
           "maxLength": 500,
-          "default": "/placeholder.svg",
+          "default": "/gallery/heatpump-mitsubishi.jpg",
           "help": "Right-column photo above the accordion questions."
         },
         {
@@ -679,7 +760,7 @@
           "label": "FAQ image 2 alt text",
           "type": "text",
           "maxLength": 200,
-          "default": "Equipment close-up",
+          "default": "External heat pump condenser unit",
           "help": "Accessible description for FAQ image 2."
         }
       ],
@@ -826,6 +907,27 @@
           "maxLength": 16,
           "default": "#d9525a",
           "help": "Your brand accent. Controls buttons, badges, links, and section accents."
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "label": "Concept notice",
+      "fields": [
+        {
+          "key": "details.meta.showConceptNotice",
+          "label": "Show concept notice",
+          "type": "boolean",
+          "default": true,
+          "help": "Show the slim concept notice line at the very bottom of the page."
+        },
+        {
+          "key": "details.meta.conceptNotice",
+          "label": "Concept notice text",
+          "type": "text",
+          "maxLength": 300,
+          "default": "Concept website preview prepared for illustration. Text, images, and contact details can be customised before launch.",
+          "help": "Single-line note displayed at the bottom of the page when enabled."
         }
       ]
     }
