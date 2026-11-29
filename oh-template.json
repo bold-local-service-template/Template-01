@@ -562,7 +562,7 @@
       "key": "details.quote.email",
       "label": "Quote email",
       "group": "quote",
-      "type": "email",
+      "type": "text",
       "maxLength": 160,
       "default": "contact@example.com",
       "help": "Email displayed beside the form and used as the mailto destination when submitted."
@@ -652,7 +652,7 @@
       "key": "details.findUs.email",
       "label": "Email address",
       "group": "findUs",
-      "type": "email",
+      "type": "text",
       "maxLength": 160,
       "default": "contact@example.com",
       "help": "Email displayed in the Find Us card."
@@ -706,7 +706,7 @@
       "key": "details.footer.contactEmail",
       "label": "Footer contact email",
       "group": "footer",
-      "type": "email",
+      "type": "text",
       "maxLength": 160,
       "default": "contact@example.com",
       "help": "Contact email shown in the third footer column."
@@ -752,9 +752,16 @@
       "key": "details.ticker.items",
       "label": "Scrolling service labels",
       "group": "ticker",
-      "itemType": "text",
       "maxItems": 24,
-      "maxLength": 200,
+      "itemFields": [
+        {
+          "key": "",
+          "label": "Item",
+          "type": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
       "default": [
         "Core Service One",
         "Core Service Two",
@@ -762,26 +769,27 @@
         "Core Service Four",
         "Core Service Five",
         "Core Service Six"
-      ],
-      "help": "Short items scrolling below the hero. Leave empty to hide the band."
+      ]
     },
     {
       "key": "details.about.cards",
       "label": "Highlight cards (up to 4)",
       "group": "about",
-      "itemType": "object",
       "maxItems": 4,
-      "fields": [
+      "itemLabelField": "title",
+      "itemFields": [
         {
           "key": "title",
           "label": "Card title",
           "type": "text",
+          "default": "",
           "maxLength": 80
         },
         {
           "key": "description",
           "label": "Card description",
           "type": "text",
+          "default": "",
           "maxLength": 240
         }
       ],
@@ -802,26 +810,27 @@
           "title": "Quality Materials",
           "description": "Trusted products chosen for lasting results."
         }
-      ],
-      "help": "Up to 4 highlight cards shown next to the collage. Empty cards are hidden."
+      ]
     },
     {
       "key": "details.builtToLast.stats",
       "label": "Stats row (up to 3)",
       "group": "builtToLast",
-      "itemType": "object",
       "maxItems": 3,
-      "fields": [
+      "itemLabelField": "label",
+      "itemFields": [
         {
           "key": "value",
           "label": "Value",
           "type": "text",
+          "default": "",
           "maxLength": 24
         },
         {
           "key": "label",
           "label": "Label",
           "type": "text",
+          "default": "",
           "maxLength": 80
         }
       ],
@@ -838,16 +847,22 @@
           "value": "24/7",
           "label": "Emergency Cover"
         }
-      ],
-      "help": "Optional 3-slot statistics row along the bottom. Leave empty to hide stats."
+      ]
     },
     {
       "key": "details.whatWeDo.services",
       "label": "Services list",
       "group": "whatWeDo",
-      "itemType": "text",
       "maxItems": 16,
-      "maxLength": 200,
+      "itemFields": [
+        {
+          "key": "",
+          "label": "Item",
+          "type": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
       "default": [
         "Service Option One",
         "Service Option Two",
@@ -855,38 +870,41 @@
         "Featured Service",
         "Service Option Five",
         "Service Option Six"
-      ],
-      "help": "List of services displayed in the center column and quote form dropdown."
+      ]
     },
     {
       "key": "details.process.cards",
       "label": "Process steps (up to 3)",
       "group": "process",
-      "itemType": "object",
       "maxItems": 3,
-      "fields": [
+      "itemLabelField": "title",
+      "itemFields": [
         {
           "key": "title",
           "label": "Step title",
           "type": "text",
+          "default": "",
           "maxLength": 80
         },
         {
           "key": "description",
           "label": "Step description",
           "type": "text",
+          "default": "",
           "maxLength": 300
         },
         {
           "key": "image",
           "label": "Step image",
           "type": "image",
+          "default": "",
           "maxLength": 500
         },
         {
           "key": "imageAlt",
           "label": "Step image alt text",
           "type": "text",
+          "default": "",
           "maxLength": 200
         }
       ],
@@ -909,32 +927,34 @@
           "image": "/gallery/pipe-risers.jpg",
           "imageAlt": "Completed copper pipework risers installation"
         }
-      ],
-      "help": "3 cards showing how a project progresses from assessment to completion."
+      ]
     },
     {
       "key": "details.reviews.items",
       "label": "Client testimonials",
       "group": "reviews",
-      "itemType": "object",
       "maxItems": 30,
-      "fields": [
+      "itemLabelField": "author",
+      "itemFields": [
         {
           "key": "author",
           "label": "Author name",
           "type": "text",
+          "default": "",
           "maxLength": 80
         },
         {
           "key": "quote",
           "label": "Quote",
           "type": "textarea",
+          "default": "",
           "maxLength": 600
         },
         {
           "key": "rating",
           "label": "Star rating (1-5 optional)",
           "type": "number",
+          "default": 5,
           "min": 1,
           "max": 5
         }
@@ -960,40 +980,47 @@
           "quote": "Dependable team who located and repaired a hidden leak with minimal disruption. Fair pricing and quality workmanship.",
           "rating": 5
         }
-      ],
-      "help": "Customer testimonials. Leave empty to hide testimonials."
+      ]
     },
     {
       "key": "details.certifications",
       "label": "Certification labels",
       "group": "certifications",
-      "itemType": "text",
       "maxItems": 16,
-      "maxLength": 200,
+      "itemFields": [
+        {
+          "key": "",
+          "label": "Item",
+          "type": "text",
+          "default": "",
+          "maxLength": 200
+        }
+      ],
       "default": [
         "Certification badge",
         "Certification badge",
         "Certification badge"
-      ],
-      "help": "Optional registration or certification chips under reviews. Leave empty to hide."
+      ]
     },
     {
       "key": "details.ourWork.galleryImages",
       "label": "Gallery images",
       "group": "ourWork",
-      "itemType": "object",
       "maxItems": 60,
-      "fields": [
+      "itemLabelField": "alt",
+      "itemFields": [
         {
           "key": "src",
           "label": "Image URL or path",
           "type": "image",
+          "default": "",
           "maxLength": 500
         },
         {
           "key": "alt",
           "label": "Alt text",
           "type": "text",
+          "default": "",
           "maxLength": 200
         }
       ],
@@ -1058,26 +1085,27 @@
           "src": "/gallery/pipe-risers.jpg",
           "alt": "Twin vertical copper pipe risers through masonry"
         }
-      ],
-      "help": "Photos displayed in the homepage bento grid (first 8) and full gallery."
+      ]
     },
     {
       "key": "details.faq.items",
       "label": "FAQ items",
       "group": "faq",
-      "itemType": "object",
       "maxItems": 20,
-      "fields": [
+      "itemLabelField": "question",
+      "itemFields": [
         {
           "key": "question",
           "label": "Question",
           "type": "text",
+          "default": "",
           "maxLength": 200
         },
         {
           "key": "answer",
           "label": "Answer",
           "type": "textarea",
+          "default": "",
           "maxLength": 1000
         }
       ],
@@ -1098,8 +1126,7 @@
           "question": "Do you work on both residential and commercial sites?",
           "answer": "Yes. Our team supports homeowners as well as commercial and industrial clients."
         }
-      ],
-      "help": "Expandable question and answer items."
+      ]
     }
   ]
 }
