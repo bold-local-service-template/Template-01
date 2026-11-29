@@ -1,935 +1,1105 @@
 {
+  "schemaVersion": 1,
   "version": 1,
   "standard": "open-hours-template-v1",
   "name": "Service Trades Showcase Template",
+  "previewUrl": "https://template-01-five.vercel.app",
   "groups": [
     {
       "id": "header",
       "label": "Header",
-      "fields": [
-        {
-          "key": "details.businessName",
-          "label": "Business name",
-          "type": "text",
-          "required": true,
-          "maxLength": 120,
-          "default": "Your business name",
-          "help": "Used across the page title, headings, contact card, and copyright line."
-        },
-        {
-          "key": "details.logoText",
-          "label": "Logo text",
-          "type": "text",
-          "required": true,
-          "maxLength": 120,
-          "default": "Your business name",
-          "help": "Displayed in the header and footer when no logo image URL is set."
-        },
-        {
-          "key": "details.header.logoImage",
-          "label": "Logo image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "",
-          "help": "Optional https URL or / site path for the header logo. Leave empty to show logo text."
-        },
-        {
-          "key": "details.header.phoneNumber",
-          "label": "Header phone number",
-          "type": "text",
-          "maxLength": 40,
-          "default": "000 000 0000",
-          "help": "Display phone number shown in the navigation bar, hero badge, and sticky call button."
-        },
-        {
-          "key": "details.header.phoneLink",
-          "label": "Header phone link",
-          "type": "text",
-          "maxLength": 40,
-          "default": "",
-          "help": "Digits and + only for tel: link. Leave empty to derive automatically from the display phone number."
-        }
-      ]
+      "description": "Navigation bar branding and primary contact number.",
+      "order": 1
     },
     {
       "id": "hero",
       "label": "Hero (top banner)",
-      "fields": [
-        {
-          "key": "details.hero.title",
-          "label": "Hero title",
-          "type": "text",
-          "maxLength": 120,
-          "default": "",
-          "help": "Large display title at the bottom of the hero. Leave empty to use the business name."
-        },
-        {
-          "key": "details.hero.description",
-          "label": "Hero description",
-          "type": "textarea",
-          "maxLength": 600,
-          "default": "Reliable service and quality workmanship for homes and businesses. Get in touch with our team to discuss your next project.",
-          "help": "Short intro paragraph shown on the left side of the hero banner."
-        },
-        {
-          "key": "details.hero.image",
-          "label": "Hero image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/boilers-01-featured.jpg",
-          "help": "Main photo on the right side of the hero banner (https URL or / path)."
-        },
-        {
-          "key": "details.hero.imageAlt",
-          "label": "Hero image alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Condensing boiler and copper heating pipework",
-          "help": "Accessible description for the hero image."
-        }
-      ]
+      "description": "Top banner headline, intro copy, and primary showcase photo.",
+      "order": 2
     },
     {
       "id": "ticker",
       "label": "Services scrolling text",
-      "lists": [
-        {
-          "key": "details.ticker.items",
-          "label": "Scrolling service labels",
-          "itemType": "text",
-          "maxItems": 24,
-          "maxLength": 200,
-          "default": [
-            "Core Service One",
-            "Core Service Two",
-            "Core Service Three",
-            "Core Service Four",
-            "Core Service Five",
-            "Core Service Six"
-          ],
-          "help": "Short items scrolling below the hero. Leave empty to hide the band."
-        }
-      ]
+      "description": "Scrolling horizontal service highlights band below the hero.",
+      "order": 3
     },
     {
       "id": "voiceWidget",
       "label": "Voice widget (bottom-right)",
-      "fields": [
-        {
-          "key": "details.voiceWidget.line1",
-          "label": "Line 1 (greeting or label)",
-          "type": "text",
-          "maxLength": 80,
-          "default": "Customer Support,",
-          "help": "Top line of the expert card above the business name."
-        },
-        {
-          "key": "details.voiceWidget.businessNameLine",
-          "label": "Business name line",
-          "type": "text",
-          "maxLength": 120,
-          "default": "",
-          "help": "Second line in the voice card and subtitle in the voice modal. Leave empty to use the business name."
-        },
-        {
-          "key": "details.voiceWidget.roleLabelLine",
-          "label": "Role label line",
-          "type": "text",
-          "maxLength": 80,
-          "default": "Team Expert",
-          "help": "Bold title shown on the widget card and modal header."
-        },
-        {
-          "key": "details.voiceWidget.avatarImage",
-          "label": "Avatar image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/pipework-soldering.jpg",
-          "help": "Portrait shown on the floating card and voice chat header."
-        },
-        {
-          "key": "details.voiceWidget.avatarAlt",
-          "label": "Avatar alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Team specialist working on copper pipework",
-          "help": "Accessible description for the voice widget portrait."
-        }
-      ]
+      "description": "Floating bottom-right expert card and voice chat portrait.",
+      "order": 4
     },
     {
       "id": "about",
       "label": "About us",
-      "fields": [
-        {
-          "key": "details.about.headingHighlight",
-          "label": "Highlighted business name in heading",
-          "type": "text",
-          "maxLength": 120,
-          "default": "",
-          "help": "Highlighted portion of the About Us heading. Leave empty to use the business name."
-        },
-        {
-          "key": "details.about.description",
-          "label": "About description",
-          "type": "textarea",
-          "maxLength": 2000,
-          "default": "We deliver dependable work for residential and commercial clients, focusing on clear communication, lasting quality, and careful attention to detail from start to finish.",
-          "help": "Main copy for the About Us section. Use blank lines to separate paragraphs."
-        },
-        {
-          "key": "details.about.badgeValue",
-          "label": "Image badge value",
-          "type": "text",
-          "maxLength": 24,
-          "default": "10+",
-          "help": "Optional short metric shown on the floating badge. Hidden when both badge fields are empty."
-        },
-        {
-          "key": "details.about.badgeLabel",
-          "label": "Image badge label",
-          "type": "text",
-          "maxLength": 80,
-          "default": "Years Experience",
-          "help": "Optional label shown underneath the badge value."
-        },
-        {
-          "key": "details.about.mainImage",
-          "label": "Main collage image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/heatpump-garden.jpg",
-          "help": "Primary tall photo in the About Us collage."
-        },
-        {
-          "key": "details.about.mainImageAlt",
-          "label": "Main collage image alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Outdoor air-to-water heat pump installation",
-          "help": "Accessible description for the main About Us photo."
-        },
-        {
-          "key": "details.about.secondaryImage",
-          "label": "Secondary collage image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/pipework-soldering.jpg",
-          "help": "Overlapping smaller photo in the About Us collage."
-        },
-        {
-          "key": "details.about.secondaryImageAlt",
-          "label": "Secondary collage image alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Precision copper pipework brazing",
-          "help": "Accessible description for the secondary About Us photo."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.about.cards",
-          "label": "Highlight cards (up to 4)",
-          "itemType": "object",
-          "maxItems": 4,
-          "fields": [
-            { "key": "title", "label": "Card title", "type": "text", "maxLength": 80 },
-            { "key": "description", "label": "Card description", "type": "text", "maxLength": 240 }
-          ],
-          "default": [
-            { "title": "Dedicated Team", "description": "Consistent workmanship from start to finish." },
-            { "title": "Home And Commercial", "description": "Tailored solutions for projects of every scale." },
-            { "title": "Reliable Scheduling", "description": "Clear timeframes and punctual attendance." },
-            { "title": "Quality Materials", "description": "Trusted products chosen for lasting results." }
-          ],
-          "help": "Up to 4 highlight cards shown next to the collage. Empty cards are hidden."
-        }
-      ]
+      "description": "About Us collage images, experience badge, copy, and highlight cards.",
+      "order": 5
     },
     {
       "id": "builtToLast",
       "label": "Built to last",
-      "fields": [
-        {
-          "key": "details.builtToLast.description",
-          "label": "Section description",
-          "type": "textarea",
-          "maxLength": 600,
-          "default": "From routine maintenance to full installations, our team focuses on dependable results, tidy workmanship, and systems built to perform.",
-          "help": "Supporting paragraph beside the craftsmanship photos."
-        },
-        {
-          "key": "details.builtToLast.mainImage",
-          "label": "Main image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/boilers-02-featured.jpg",
-          "help": "Center craftsmanship photo."
-        },
-        {
-          "key": "details.builtToLast.mainImageAlt",
-          "label": "Main image alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Commercial boiler and stainless flue pipework",
-          "help": "Accessible description for the center craftsmanship photo."
-        },
-        {
-          "key": "details.builtToLast.secondaryImage",
-          "label": "Secondary image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/heatpump-ecodan.jpg",
-          "help": "Upper-right detail photo."
-        },
-        {
-          "key": "details.builtToLast.secondaryImageAlt",
-          "label": "Secondary image alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Air-source heat pump condenser unit",
-          "help": "Accessible description for the secondary craftsmanship photo."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.builtToLast.stats",
-          "label": "Stats row (up to 3)",
-          "itemType": "object",
-          "maxItems": 3,
-          "fields": [
-            { "key": "value", "label": "Value", "type": "text", "maxLength": 24 },
-            { "key": "label", "label": "Label", "type": "text", "maxLength": 80 }
-          ],
-          "default": [
-            { "value": "10+", "label": "Years Experience" },
-            { "value": "350+", "label": "Projects Completed" },
-            { "value": "24/7", "label": "Emergency Cover" }
-          ],
-          "help": "Optional 3-slot statistics row along the bottom. Leave empty to hide stats."
-        }
-      ]
+      "description": "Craftsmanship photos, overview text, and bottom statistics row.",
+      "order": 6
     },
     {
       "id": "whatWeDo",
       "label": "What we do",
-      "fields": [
-        {
-          "key": "details.whatWeDo.description",
-          "label": "Section description",
-          "type": "textarea",
-          "maxLength": 600,
-          "default": "Every project is handled with care by our experienced team, from initial assessment through to final handover.",
-          "help": "Top-right intro paragraph in the What We Do panel."
-        },
-        {
-          "key": "details.whatWeDo.image1",
-          "label": "Floating image 1",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/bathroom-01-featured.jpg",
-          "help": "Top-left floating photo."
-        },
-        {
-          "key": "details.whatWeDo.image1Alt",
-          "label": "Floating image 1 alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Walk-in glass shower and tiled bathroom",
-          "help": "Accessible description for floating image 1."
-        },
-        {
-          "key": "details.whatWeDo.image2",
-          "label": "Floating image 2",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/manifold-ufh.jpg",
-          "help": "Bottom-left floating photo."
-        },
-        {
-          "key": "details.whatWeDo.image2Alt",
-          "label": "Floating image 2 alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Underfloor heating manifold installation",
-          "help": "Accessible description for floating image 2."
-        },
-        {
-          "key": "details.whatWeDo.image3",
-          "label": "Floating image 3",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/boiler-plant-room.jpg",
-          "help": "Right-side floating photo."
-        },
-        {
-          "key": "details.whatWeDo.image3Alt",
-          "label": "Floating image 3 alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Boiler plant room with expansion vessel and manifolds",
-          "help": "Accessible description for floating image 3."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.whatWeDo.services",
-          "label": "Services list",
-          "itemType": "text",
-          "maxItems": 16,
-          "maxLength": 200,
-          "default": [
-            "Service Option One",
-            "Service Option Two",
-            "Service Option Three",
-            "Featured Service",
-            "Service Option Five",
-            "Service Option Six"
-          ],
-          "help": "List of services displayed in the center column and quote form dropdown."
-        }
-      ]
+      "description": "Services panel description, floating photos, and featured services list.",
+      "order": 7
     },
     {
       "id": "emergency",
       "label": "Emergency banner",
-      "fields": [
-        {
-          "key": "details.emergency.heading",
-          "label": "Heading text",
-          "type": "text",
-          "maxLength": 140,
-          "default": "Need Urgent Help? Get In Touch.",
-          "help": "Main headline on the banner."
-        },
-        {
-          "key": "details.emergency.description",
-          "label": "Description",
-          "type": "textarea",
-          "maxLength": 600,
-          "default": "Our team is ready to assist with urgent callouts and enquiries. Reach out directly to speak with a member of our staff.",
-          "help": "Supporting sentence beneath the banner heading."
-        },
-        {
-          "key": "details.emergency.button1Label",
-          "label": "Button 1 label",
-          "type": "text",
-          "maxLength": 60,
-          "default": "Call Primary Line",
-          "help": "Text on the first call button."
-        },
-        {
-          "key": "details.emergency.button1Phone",
-          "label": "Button 1 phone number",
-          "type": "text",
-          "maxLength": 40,
-          "default": "000 000 0000",
-          "help": "Phone number for the first button. Leave empty to hide this button."
-        },
-        {
-          "key": "details.emergency.button2Label",
-          "label": "Button 2 label",
-          "type": "text",
-          "maxLength": 60,
-          "default": "",
-          "help": "Text on the second call button."
-        },
-        {
-          "key": "details.emergency.button2Phone",
-          "label": "Button 2 phone number",
-          "type": "text",
-          "maxLength": 40,
-          "default": "",
-          "help": "Phone number for the second button. Leave empty to hide this button."
-        }
-      ]
+      "description": "Urgent callout banner copy and direct call action buttons.",
+      "order": 8
     },
     {
       "id": "process",
       "label": "Our process",
-      "lists": [
-        {
-          "key": "details.process.cards",
-          "label": "Process steps (up to 3)",
-          "itemType": "object",
-          "maxItems": 3,
-          "fields": [
-            { "key": "title", "label": "Step title", "type": "text", "maxLength": 80 },
-            { "key": "description", "label": "Step description", "type": "text", "maxLength": 300 },
-            { "key": "image", "label": "Step image", "type": "image", "maxLength": 500 },
-            { "key": "imageAlt", "label": "Step image alt text", "type": "text", "maxLength": 200 }
-          ],
-          "default": [
-            {
-              "title": "Survey & Assessment",
-              "description": "Initial inspection so we understand your requirements clearly before quoting.",
-              "image": "/gallery/shower-first-fix.jpg",
-              "imageAlt": "Initial site inspection and plumbing first fix"
-            },
-            {
-              "title": "Clear Quote & Plan",
-              "description": "Straightforward scope and fair pricing, scheduled around your timeframe.",
-              "image": "/gallery/copper-fittings.jpg",
-              "imageAlt": "Copper plumbing fittings prepared for installation"
-            },
-            {
-              "title": "Careful Installation",
-              "description": "Neat workmanship from start to finish, tested thoroughly and left clean.",
-              "image": "/gallery/pipe-risers.jpg",
-              "imageAlt": "Completed copper pipework risers installation"
-            }
-          ],
-          "help": "3 cards showing how a project progresses from assessment to completion."
-        }
-      ]
+      "description": "Three-step workflow cards from survey through installation.",
+      "order": 9
     },
     {
       "id": "reviews",
       "label": "Reviews",
-      "fields": [
-        {
-          "key": "details.reviews.headingHighlight",
-          "label": "Heading highlight word",
-          "type": "text",
-          "maxLength": 80,
-          "default": "Trusted",
-          "help": "First highlighted word in the Reviews heading."
-        },
-        {
-          "key": "details.reviews.ratingScore",
-          "label": "Rating summary score",
-          "type": "text",
-          "maxLength": 16,
-          "default": "4.9",
-          "help": "Optional score badge (e.g. 4.9). Leave empty with caption to hide summary card."
-        },
-        {
-          "key": "details.reviews.ratingCaption",
-          "label": "Rating summary caption",
-          "type": "text",
-          "maxLength": 120,
-          "default": "Based on verified customer feedback",
-          "help": "Optional caption next to the rating score."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.reviews.items",
-          "label": "Client testimonials",
-          "itemType": "object",
-          "maxItems": 30,
-          "fields": [
-            { "key": "author", "label": "Author name", "type": "text", "maxLength": 80 },
-            { "key": "quote", "label": "Quote", "type": "textarea", "maxLength": 600 },
-            { "key": "rating", "label": "Star rating (1-5 optional)", "type": "number", "min": 1, "max": 5 }
-          ],
-          "default": [
-            {
-              "author": "Sarah M.",
-              "quote": "Prompt response when our heating stopped working. Diagnosed cleanly, explained everything clearly, and left the room spotless.",
-              "rating": 5
-            },
-            {
-              "author": "David K.",
-              "quote": "Neat pipework and a very tidy boiler upgrade from start to finish. Arrived right on time and kept to the agreed quote.",
-              "rating": 5
-            },
-            {
-              "author": "Claire O.",
-              "quote": "Clear communication throughout our bathroom renovation and underfloor heating install. Very pleased with the finish.",
-              "rating": 5
-            },
-            {
-              "author": "Mark B.",
-              "quote": "Dependable team who located and repaired a hidden leak with minimal disruption. Fair pricing and quality workmanship.",
-              "rating": 5
-            }
-          ],
-          "help": "Customer testimonials. Leave empty to hide testimonials."
-        }
-      ]
+      "description": "Rating summary score and client testimonial marquee items.",
+      "order": 10
     },
     {
       "id": "certifications",
       "label": "Certification badges",
-      "lists": [
-        {
-          "key": "details.certifications",
-          "label": "Certification labels",
-          "itemType": "text",
-          "maxItems": 16,
-          "maxLength": 200,
-          "default": [
-            "Certification badge",
-            "Certification badge",
-            "Certification badge"
-          ],
-          "help": "Optional registration or certification chips under reviews. Leave empty to hide."
-        }
-      ]
+      "description": "Registration and certification badge labels shown below reviews.",
+      "order": 11
     },
     {
       "id": "ourWork",
       "label": "Our work",
-      "fields": [
-        {
-          "key": "details.ourWork.description",
-          "label": "Description",
-          "type": "textarea",
-          "maxLength": 400,
-          "default": "Real Jobs From Our Own Team: Boilers, Heat Pumps, Leak Detection And Pipework.",
-          "help": "Short introduction above the project photo grid."
-        },
-        {
-          "key": "details.ourWork.buttonLabel",
-          "label": "Button label",
-          "type": "text",
-          "maxLength": 60,
-          "default": "View All Works",
-          "help": "Label for the gallery action button. Leave empty to hide button."
-        },
-        {
-          "key": "details.ourWork.buttonLink",
-          "label": "Button link",
-          "type": "text",
-          "maxLength": 500,
-          "default": "#/our-works",
-          "help": "Use #/our-works for the built-in gallery page, an anchor (#quote), or an http/https URL."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.ourWork.galleryImages",
-          "label": "Gallery images",
-          "itemType": "object",
-          "maxItems": 60,
-          "fields": [
-            { "key": "src", "label": "Image URL or path", "type": "image", "maxLength": 500 },
-            { "key": "alt", "label": "Alt text", "type": "text", "maxLength": 200 }
-          ],
-          "default": [
-            {
-              "src": "/gallery/bathroom-01-featured.jpg",
-              "alt": "Walk-in glass shower and tiled bathroom installation"
-            },
-            {
-              "src": "/gallery/boilers-01-featured.jpg",
-              "alt": "Wall-hung condensing boiler with copper pipework"
-            },
-            {
-              "src": "/gallery/boiler-plant-room.jpg",
-              "alt": "Boiler system with expansion vessel and heating manifolds"
-            },
-            {
-              "src": "/gallery/manifold-ufh.jpg",
-              "alt": "Stainless steel underfloor heating manifold"
-            },
-            {
-              "src": "/gallery/heatpump-garden.jpg",
-              "alt": "Outdoor air-to-water heat pump unit"
-            },
-            {
-              "src": "/gallery/heatpump-mitsubishi.jpg",
-              "alt": "Wall-mounted air-source heat pump condenser"
-            },
-            {
-              "src": "/gallery/pipework-soldering.jpg",
-              "alt": "Precision copper pipe brazing and jointing"
-            },
-            {
-              "src": "/gallery/manifold-framing.jpg",
-              "alt": "First-fix underfloor heating pipework manifold"
-            },
-            {
-              "src": "/gallery/boilers-02-featured.jpg",
-              "alt": "Commercial boiler and stainless flue pipework"
-            },
-            {
-              "src": "/gallery/bathroom-02.jpg",
-              "alt": "Tiled marble bathroom vanity and shower enclosure"
-            },
-            {
-              "src": "/gallery/heatpump-ecodan.jpg",
-              "alt": "Outdoor heat pump fan condenser close-up"
-            },
-            {
-              "src": "/gallery/heatpump-nibe.jpg",
-              "alt": "High-efficiency air-source heat pump unit"
-            },
-            {
-              "src": "/gallery/shower-first-fix.jpg",
-              "alt": "Tiled shower enclosure and recessed niche first fix"
-            },
-            {
-              "src": "/gallery/copper-fittings.jpg",
-              "alt": "Copper reducing tees and plumbing fittings"
-            },
-            {
-              "src": "/gallery/pipe-risers.jpg",
-              "alt": "Twin vertical copper pipe risers through masonry"
-            }
-          ],
-          "help": "Photos displayed in the homepage bento grid (first 8) and full gallery."
-        }
-      ]
+      "description": "Project gallery intro, action button, bento grid, and full gallery photos.",
+      "order": 12
     },
     {
       "id": "quote",
       "label": "Get a quote",
-      "fields": [
-        {
-          "key": "details.quote.intro",
-          "label": "Intro paragraph",
-          "type": "textarea",
-          "maxLength": 600,
-          "default": "Send us your details and our team will get back to you to discuss your project requirements.",
-          "help": "Copy beside the quotation request form."
-        },
-        {
-          "key": "details.quote.phone1",
-          "label": "Phone 1",
-          "type": "text",
-          "maxLength": 40,
-          "default": "000 000 0000",
-          "help": "Primary contact phone listed next to the quote form."
-        },
-        {
-          "key": "details.quote.phone2",
-          "label": "Phone 2",
-          "type": "text",
-          "maxLength": 40,
-          "default": "",
-          "help": "Optional secondary contact phone."
-        },
-        {
-          "key": "details.quote.email",
-          "label": "Quote email",
-          "type": "email",
-          "maxLength": 160,
-          "default": "contact@example.com",
-          "help": "Email displayed beside the form and used as the mailto destination when submitted."
-        }
-      ]
+      "description": "Quotation form intro copy and direct phone or email details.",
+      "order": 13
     },
     {
       "id": "faq",
       "label": "FAQ",
-      "fields": [
-        {
-          "key": "details.faq.heading",
-          "label": "Heading text",
-          "type": "text",
-          "maxLength": 120,
-          "default": "Questions, answered.",
-          "help": "Main heading for the FAQ section."
-        },
-        {
-          "key": "details.faq.description",
-          "label": "Description",
-          "type": "textarea",
-          "maxLength": 400,
-          "default": "Still not sure? Reach out and we will walk you through the options with no obligation.",
-          "help": "Short helper sentence below the FAQ heading."
-        },
-        {
-          "key": "details.faq.image1",
-          "label": "FAQ image 1",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/bathroom-02.jpg",
-          "help": "Left-column photo under the FAQ heading."
-        },
-        {
-          "key": "details.faq.image1Alt",
-          "label": "FAQ image 1 alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "Finished bathroom vanity and tiled shower",
-          "help": "Accessible description for FAQ image 1."
-        },
-        {
-          "key": "details.faq.image2",
-          "label": "FAQ image 2",
-          "type": "image",
-          "maxLength": 500,
-          "default": "/gallery/heatpump-mitsubishi.jpg",
-          "help": "Right-column photo above the accordion questions."
-        },
-        {
-          "key": "details.faq.image2Alt",
-          "label": "FAQ image 2 alt text",
-          "type": "text",
-          "maxLength": 200,
-          "default": "External heat pump condenser unit",
-          "help": "Accessible description for FAQ image 2."
-        }
-      ],
-      "lists": [
-        {
-          "key": "details.faq.items",
-          "label": "FAQ items",
-          "itemType": "object",
-          "maxItems": 20,
-          "fields": [
-            { "key": "question", "label": "Question", "type": "text", "maxLength": 200 },
-            { "key": "answer", "label": "Answer", "type": "textarea", "maxLength": 1000 }
-          ],
-          "default": [
-            {
-              "question": "How do I request a quotation?",
-              "answer": "Send us your details through the quote form or give us a call, and we will follow up with a clear estimate."
-            },
-            {
-              "question": "Which areas do you cover?",
-              "answer": "We serve local homes and commercial properties across the surrounding region."
-            },
-            {
-              "question": "What types of work do you handle?",
-              "answer": "We handle installations, routine servicing, diagnostics, and full upgrades tailored to your property."
-            },
-            {
-              "question": "Do you work on both residential and commercial sites?",
-              "answer": "Yes. Our team supports homeowners as well as commercial and industrial clients."
-            }
-          ],
-          "help": "Expandable question and answer items."
-        }
-      ]
+      "description": "Frequently asked questions heading, supporting photos, and Q&A items.",
+      "order": 14
     },
     {
       "id": "findUs",
       "label": "Find us",
-      "fields": [
-        {
-          "key": "details.findUs.mapQuery",
-          "label": "Map address query",
-          "type": "text",
-          "maxLength": 300,
-          "default": "",
-          "help": "Location search query used to embed Google Maps and Directions. Leave empty to hide the map."
-        },
-        {
-          "key": "details.findUs.address",
-          "label": "Address text",
-          "type": "text",
-          "maxLength": 240,
-          "default": "Your street address, Your town",
-          "help": "Street address displayed inside the Find Us info card."
-        },
-        {
-          "key": "details.findUs.phone",
-          "label": "Phone number",
-          "type": "text",
-          "maxLength": 40,
-          "default": "000 000 0000",
-          "help": "Phone number displayed in the Find Us card."
-        },
-        {
-          "key": "details.findUs.email",
-          "label": "Email address",
-          "type": "email",
-          "maxLength": 160,
-          "default": "contact@example.com",
-          "help": "Email displayed in the Find Us card."
-        },
-        {
-          "key": "details.findUs.openingHours",
-          "label": "Opening hours text",
-          "type": "text",
-          "maxLength": 160,
-          "default": "",
-          "help": "Optional opening hours note. Hidden when empty."
-        }
-      ]
+      "description": "Location map search query, address card details, and opening hours.",
+      "order": 15
     },
     {
       "id": "footer",
       "label": "Footer and closing banner",
-      "fields": [
-        {
-          "key": "details.footer.closingHighlight",
-          "label": "Closing heading highlight",
-          "type": "text",
-          "maxLength": 80,
-          "default": "services",
-          "help": "Highlighted final word(s) in the closing banner heading."
-        },
-        {
-          "key": "details.footer.serviceArea",
-          "label": "Service area text",
-          "type": "textarea",
-          "maxLength": 400,
-          "default": "Serving local residential and commercial clients across the surrounding area.",
-          "help": "First column text in the footer."
-        },
-        {
-          "key": "details.footer.about",
-          "label": "Footer about text",
-          "type": "textarea",
-          "maxLength": 400,
-          "default": "Providing reliable installations, maintenance, and tailored project solutions for homes and businesses.",
-          "help": "Second column text in the footer."
-        },
-        {
-          "key": "details.footer.contactPhone",
-          "label": "Footer contact phone",
-          "type": "text",
-          "maxLength": 40,
-          "default": "000 000 0000",
-          "help": "Contact phone shown in the third footer column."
-        },
-        {
-          "key": "details.footer.contactEmail",
-          "label": "Footer contact email",
-          "type": "email",
-          "maxLength": 160,
-          "default": "contact@example.com",
-          "help": "Contact email shown in the third footer column."
-        },
-        {
-          "key": "details.footer.logoImage",
-          "label": "Footer logo image",
-          "type": "image",
-          "maxLength": 500,
-          "default": "",
-          "help": "Optional https URL or / site path for the footer logo. Uses Logo text if empty."
-        }
-      ]
+      "description": "Closing banner headline highlight, footer columns, and logo.",
+      "order": 16
     },
     {
       "id": "theme",
       "label": "Theme",
-      "fields": [
-        {
-          "key": "theme.colors.primary",
-          "label": "Brand primary colour",
-          "type": "color",
-          "maxLength": 16,
-          "default": "#d9525a",
-          "help": "Your brand accent. Controls buttons, badges, links, and section accents."
-        }
-      ]
+      "description": "Brand primary colour controlling accents across buttons and sections.",
+      "order": 17
     },
     {
       "id": "meta",
       "label": "Concept notice",
+      "description": "Optional single-line concept website notice displayed below the footer.",
+      "order": 18
+    }
+  ],
+  "fields": [
+    {
+      "key": "details.businessName",
+      "label": "Business name",
+      "group": "header",
+      "type": "text",
+      "required": true,
+      "maxLength": 120,
+      "default": "Your business name",
+      "help": "Used across the page title, headings, contact card, and copyright line."
+    },
+    {
+      "key": "details.logoText",
+      "label": "Logo text",
+      "group": "header",
+      "type": "text",
+      "required": true,
+      "maxLength": 120,
+      "default": "Your business name",
+      "help": "Displayed in the header and footer when no logo image URL is set."
+    },
+    {
+      "key": "details.header.logoImage",
+      "label": "Logo image",
+      "group": "header",
+      "type": "image",
+      "maxLength": 500,
+      "default": "",
+      "help": "Optional https URL or / site path for the header logo. Leave empty to show logo text."
+    },
+    {
+      "key": "details.header.phoneNumber",
+      "label": "Header phone number",
+      "group": "header",
+      "type": "text",
+      "maxLength": 40,
+      "default": "000 000 0000",
+      "help": "Display phone number shown in the navigation bar, hero badge, and sticky call button."
+    },
+    {
+      "key": "details.header.phoneLink",
+      "label": "Header phone link",
+      "group": "header",
+      "type": "text",
+      "maxLength": 40,
+      "default": "",
+      "help": "Digits and + only for tel: link. Leave empty to derive automatically from the display phone number."
+    },
+    {
+      "key": "details.hero.title",
+      "label": "Hero title",
+      "group": "hero",
+      "type": "text",
+      "maxLength": 120,
+      "default": "",
+      "help": "Large display title at the bottom of the hero. Leave empty to use the business name."
+    },
+    {
+      "key": "details.hero.description",
+      "label": "Hero description",
+      "group": "hero",
+      "type": "textarea",
+      "maxLength": 600,
+      "default": "Reliable service and quality workmanship for homes and businesses. Get in touch with our team to discuss your next project.",
+      "help": "Short intro paragraph shown on the left side of the hero banner."
+    },
+    {
+      "key": "details.hero.image",
+      "label": "Hero image",
+      "group": "hero",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/boilers-01-featured.jpg",
+      "help": "Main photo on the right side of the hero banner (https URL or / path)."
+    },
+    {
+      "key": "details.hero.imageAlt",
+      "label": "Hero image alt text",
+      "group": "hero",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Condensing boiler and copper heating pipework",
+      "help": "Accessible description for the hero image."
+    },
+    {
+      "key": "details.voiceWidget.line1",
+      "label": "Line 1 (greeting or label)",
+      "group": "voiceWidget",
+      "type": "text",
+      "maxLength": 80,
+      "default": "Customer Support,",
+      "help": "Top line of the expert card above the business name."
+    },
+    {
+      "key": "details.voiceWidget.businessNameLine",
+      "label": "Business name line",
+      "group": "voiceWidget",
+      "type": "text",
+      "maxLength": 120,
+      "default": "",
+      "help": "Second line in the voice card and subtitle in the voice modal. Leave empty to use the business name."
+    },
+    {
+      "key": "details.voiceWidget.roleLabelLine",
+      "label": "Role label line",
+      "group": "voiceWidget",
+      "type": "text",
+      "maxLength": 80,
+      "default": "Team Expert",
+      "help": "Bold title shown on the widget card and modal header."
+    },
+    {
+      "key": "details.voiceWidget.avatarImage",
+      "label": "Avatar image",
+      "group": "voiceWidget",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/pipework-soldering.jpg",
+      "help": "Portrait shown on the floating card and voice chat header."
+    },
+    {
+      "key": "details.voiceWidget.avatarAlt",
+      "label": "Avatar alt text",
+      "group": "voiceWidget",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Team specialist working on copper pipework",
+      "help": "Accessible description for the voice widget portrait."
+    },
+    {
+      "key": "details.about.headingHighlight",
+      "label": "Highlighted business name in heading",
+      "group": "about",
+      "type": "text",
+      "maxLength": 120,
+      "default": "",
+      "help": "Highlighted portion of the About Us heading. Leave empty to use the business name."
+    },
+    {
+      "key": "details.about.description",
+      "label": "About description",
+      "group": "about",
+      "type": "textarea",
+      "maxLength": 2000,
+      "default": "We deliver dependable work for residential and commercial clients, focusing on clear communication, lasting quality, and careful attention to detail from start to finish.",
+      "help": "Main copy for the About Us section. Use blank lines to separate paragraphs."
+    },
+    {
+      "key": "details.about.badgeValue",
+      "label": "Image badge value",
+      "group": "about",
+      "type": "text",
+      "maxLength": 24,
+      "default": "10+",
+      "help": "Optional short metric shown on the floating badge. Hidden when both badge fields are empty."
+    },
+    {
+      "key": "details.about.badgeLabel",
+      "label": "Image badge label",
+      "group": "about",
+      "type": "text",
+      "maxLength": 80,
+      "default": "Years Experience",
+      "help": "Optional label shown underneath the badge value."
+    },
+    {
+      "key": "details.about.mainImage",
+      "label": "Main collage image",
+      "group": "about",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/heatpump-garden.jpg",
+      "help": "Primary tall photo in the About Us collage."
+    },
+    {
+      "key": "details.about.mainImageAlt",
+      "label": "Main collage image alt text",
+      "group": "about",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Outdoor air-to-water heat pump installation",
+      "help": "Accessible description for the main About Us photo."
+    },
+    {
+      "key": "details.about.secondaryImage",
+      "label": "Secondary collage image",
+      "group": "about",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/pipework-soldering.jpg",
+      "help": "Overlapping smaller photo in the About Us collage."
+    },
+    {
+      "key": "details.about.secondaryImageAlt",
+      "label": "Secondary collage image alt text",
+      "group": "about",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Precision copper pipework brazing",
+      "help": "Accessible description for the secondary About Us photo."
+    },
+    {
+      "key": "details.builtToLast.description",
+      "label": "Section description",
+      "group": "builtToLast",
+      "type": "textarea",
+      "maxLength": 600,
+      "default": "From routine maintenance to full installations, our team focuses on dependable results, tidy workmanship, and systems built to perform.",
+      "help": "Supporting paragraph beside the craftsmanship photos."
+    },
+    {
+      "key": "details.builtToLast.mainImage",
+      "label": "Main image",
+      "group": "builtToLast",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/boilers-02-featured.jpg",
+      "help": "Center craftsmanship photo."
+    },
+    {
+      "key": "details.builtToLast.mainImageAlt",
+      "label": "Main image alt text",
+      "group": "builtToLast",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Commercial boiler and stainless flue pipework",
+      "help": "Accessible description for the center craftsmanship photo."
+    },
+    {
+      "key": "details.builtToLast.secondaryImage",
+      "label": "Secondary image",
+      "group": "builtToLast",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/heatpump-ecodan.jpg",
+      "help": "Upper-right detail photo."
+    },
+    {
+      "key": "details.builtToLast.secondaryImageAlt",
+      "label": "Secondary image alt text",
+      "group": "builtToLast",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Air-source heat pump condenser unit",
+      "help": "Accessible description for the secondary craftsmanship photo."
+    },
+    {
+      "key": "details.whatWeDo.description",
+      "label": "Section description",
+      "group": "whatWeDo",
+      "type": "textarea",
+      "maxLength": 600,
+      "default": "Every project is handled with care by our experienced team, from initial assessment through to final handover.",
+      "help": "Top-right intro paragraph in the What We Do panel."
+    },
+    {
+      "key": "details.whatWeDo.image1",
+      "label": "Floating image 1",
+      "group": "whatWeDo",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/bathroom-01-featured.jpg",
+      "help": "Top-left floating photo."
+    },
+    {
+      "key": "details.whatWeDo.image1Alt",
+      "label": "Floating image 1 alt text",
+      "group": "whatWeDo",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Walk-in glass shower and tiled bathroom",
+      "help": "Accessible description for floating image 1."
+    },
+    {
+      "key": "details.whatWeDo.image2",
+      "label": "Floating image 2",
+      "group": "whatWeDo",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/manifold-ufh.jpg",
+      "help": "Bottom-left floating photo."
+    },
+    {
+      "key": "details.whatWeDo.image2Alt",
+      "label": "Floating image 2 alt text",
+      "group": "whatWeDo",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Underfloor heating manifold installation",
+      "help": "Accessible description for floating image 2."
+    },
+    {
+      "key": "details.whatWeDo.image3",
+      "label": "Floating image 3",
+      "group": "whatWeDo",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/boiler-plant-room.jpg",
+      "help": "Right-side floating photo."
+    },
+    {
+      "key": "details.whatWeDo.image3Alt",
+      "label": "Floating image 3 alt text",
+      "group": "whatWeDo",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Boiler plant room with expansion vessel and manifolds",
+      "help": "Accessible description for floating image 3."
+    },
+    {
+      "key": "details.emergency.heading",
+      "label": "Heading text",
+      "group": "emergency",
+      "type": "text",
+      "maxLength": 140,
+      "default": "Need Urgent Help? Get In Touch.",
+      "help": "Main headline on the banner."
+    },
+    {
+      "key": "details.emergency.description",
+      "label": "Description",
+      "group": "emergency",
+      "type": "textarea",
+      "maxLength": 600,
+      "default": "Our team is ready to assist with urgent callouts and enquiries. Reach out directly to speak with a member of our staff.",
+      "help": "Supporting sentence beneath the banner heading."
+    },
+    {
+      "key": "details.emergency.button1Label",
+      "label": "Button 1 label",
+      "group": "emergency",
+      "type": "text",
+      "maxLength": 60,
+      "default": "Call Primary Line",
+      "help": "Text on the first call button."
+    },
+    {
+      "key": "details.emergency.button1Phone",
+      "label": "Button 1 phone number",
+      "group": "emergency",
+      "type": "text",
+      "maxLength": 40,
+      "default": "000 000 0000",
+      "help": "Phone number for the first button. Leave empty to hide this button."
+    },
+    {
+      "key": "details.emergency.button2Label",
+      "label": "Button 2 label",
+      "group": "emergency",
+      "type": "text",
+      "maxLength": 60,
+      "default": "",
+      "help": "Text on the second call button."
+    },
+    {
+      "key": "details.emergency.button2Phone",
+      "label": "Button 2 phone number",
+      "group": "emergency",
+      "type": "text",
+      "maxLength": 40,
+      "default": "",
+      "help": "Phone number for the second button. Leave empty to hide this button."
+    },
+    {
+      "key": "details.reviews.headingHighlight",
+      "label": "Heading highlight word",
+      "group": "reviews",
+      "type": "text",
+      "maxLength": 80,
+      "default": "Trusted",
+      "help": "First highlighted word in the Reviews heading."
+    },
+    {
+      "key": "details.reviews.ratingScore",
+      "label": "Rating summary score",
+      "group": "reviews",
+      "type": "text",
+      "maxLength": 16,
+      "default": "4.9",
+      "help": "Optional score badge (e.g. 4.9). Leave empty with caption to hide summary card."
+    },
+    {
+      "key": "details.reviews.ratingCaption",
+      "label": "Rating summary caption",
+      "group": "reviews",
+      "type": "text",
+      "maxLength": 120,
+      "default": "Based on verified customer feedback",
+      "help": "Optional caption next to the rating score."
+    },
+    {
+      "key": "details.ourWork.description",
+      "label": "Description",
+      "group": "ourWork",
+      "type": "textarea",
+      "maxLength": 400,
+      "default": "Real Jobs From Our Own Team: Boilers, Heat Pumps, Leak Detection And Pipework.",
+      "help": "Short introduction above the project photo grid."
+    },
+    {
+      "key": "details.ourWork.buttonLabel",
+      "label": "Button label",
+      "group": "ourWork",
+      "type": "text",
+      "maxLength": 60,
+      "default": "View All Works",
+      "help": "Label for the gallery action button. Leave empty to hide button."
+    },
+    {
+      "key": "details.ourWork.buttonLink",
+      "label": "Button link",
+      "group": "ourWork",
+      "type": "text",
+      "maxLength": 500,
+      "default": "#/our-works",
+      "help": "Use #/our-works for the built-in gallery page, an anchor (#quote), or an http/https URL."
+    },
+    {
+      "key": "details.quote.intro",
+      "label": "Intro paragraph",
+      "group": "quote",
+      "type": "textarea",
+      "maxLength": 600,
+      "default": "Send us your details and our team will get back to you to discuss your project requirements.",
+      "help": "Copy beside the quotation request form."
+    },
+    {
+      "key": "details.quote.phone1",
+      "label": "Phone 1",
+      "group": "quote",
+      "type": "text",
+      "maxLength": 40,
+      "default": "000 000 0000",
+      "help": "Primary contact phone listed next to the quote form."
+    },
+    {
+      "key": "details.quote.phone2",
+      "label": "Phone 2",
+      "group": "quote",
+      "type": "text",
+      "maxLength": 40,
+      "default": "",
+      "help": "Optional secondary contact phone."
+    },
+    {
+      "key": "details.quote.email",
+      "label": "Quote email",
+      "group": "quote",
+      "type": "email",
+      "maxLength": 160,
+      "default": "contact@example.com",
+      "help": "Email displayed beside the form and used as the mailto destination when submitted."
+    },
+    {
+      "key": "details.faq.heading",
+      "label": "Heading text",
+      "group": "faq",
+      "type": "text",
+      "maxLength": 120,
+      "default": "Questions, answered.",
+      "help": "Main heading for the FAQ section."
+    },
+    {
+      "key": "details.faq.description",
+      "label": "Description",
+      "group": "faq",
+      "type": "textarea",
+      "maxLength": 400,
+      "default": "Still not sure? Reach out and we will walk you through the options with no obligation.",
+      "help": "Short helper sentence below the FAQ heading."
+    },
+    {
+      "key": "details.faq.image1",
+      "label": "FAQ image 1",
+      "group": "faq",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/bathroom-02.jpg",
+      "help": "Left-column photo under the FAQ heading."
+    },
+    {
+      "key": "details.faq.image1Alt",
+      "label": "FAQ image 1 alt text",
+      "group": "faq",
+      "type": "text",
+      "maxLength": 200,
+      "default": "Finished bathroom vanity and tiled shower",
+      "help": "Accessible description for FAQ image 1."
+    },
+    {
+      "key": "details.faq.image2",
+      "label": "FAQ image 2",
+      "group": "faq",
+      "type": "image",
+      "maxLength": 500,
+      "default": "/gallery/heatpump-mitsubishi.jpg",
+      "help": "Right-column photo above the accordion questions."
+    },
+    {
+      "key": "details.faq.image2Alt",
+      "label": "FAQ image 2 alt text",
+      "group": "faq",
+      "type": "text",
+      "maxLength": 200,
+      "default": "External heat pump condenser unit",
+      "help": "Accessible description for FAQ image 2."
+    },
+    {
+      "key": "details.findUs.mapQuery",
+      "label": "Map address query",
+      "group": "findUs",
+      "type": "text",
+      "maxLength": 300,
+      "default": "",
+      "help": "Location search query used to embed Google Maps and Directions. Leave empty to hide the map."
+    },
+    {
+      "key": "details.findUs.address",
+      "label": "Address text",
+      "group": "findUs",
+      "type": "text",
+      "maxLength": 240,
+      "default": "Your street address, Your town",
+      "help": "Street address displayed inside the Find Us info card."
+    },
+    {
+      "key": "details.findUs.phone",
+      "label": "Phone number",
+      "group": "findUs",
+      "type": "text",
+      "maxLength": 40,
+      "default": "000 000 0000",
+      "help": "Phone number displayed in the Find Us card."
+    },
+    {
+      "key": "details.findUs.email",
+      "label": "Email address",
+      "group": "findUs",
+      "type": "email",
+      "maxLength": 160,
+      "default": "contact@example.com",
+      "help": "Email displayed in the Find Us card."
+    },
+    {
+      "key": "details.findUs.openingHours",
+      "label": "Opening hours text",
+      "group": "findUs",
+      "type": "text",
+      "maxLength": 160,
+      "default": "",
+      "help": "Optional opening hours note. Hidden when empty."
+    },
+    {
+      "key": "details.footer.closingHighlight",
+      "label": "Closing heading highlight",
+      "group": "footer",
+      "type": "text",
+      "maxLength": 80,
+      "default": "services",
+      "help": "Highlighted final word(s) in the closing banner heading."
+    },
+    {
+      "key": "details.footer.serviceArea",
+      "label": "Service area text",
+      "group": "footer",
+      "type": "textarea",
+      "maxLength": 400,
+      "default": "Serving local residential and commercial clients across the surrounding area.",
+      "help": "First column text in the footer."
+    },
+    {
+      "key": "details.footer.about",
+      "label": "Footer about text",
+      "group": "footer",
+      "type": "textarea",
+      "maxLength": 400,
+      "default": "Providing reliable installations, maintenance, and tailored project solutions for homes and businesses.",
+      "help": "Second column text in the footer."
+    },
+    {
+      "key": "details.footer.contactPhone",
+      "label": "Footer contact phone",
+      "group": "footer",
+      "type": "text",
+      "maxLength": 40,
+      "default": "000 000 0000",
+      "help": "Contact phone shown in the third footer column."
+    },
+    {
+      "key": "details.footer.contactEmail",
+      "label": "Footer contact email",
+      "group": "footer",
+      "type": "email",
+      "maxLength": 160,
+      "default": "contact@example.com",
+      "help": "Contact email shown in the third footer column."
+    },
+    {
+      "key": "details.footer.logoImage",
+      "label": "Footer logo image",
+      "group": "footer",
+      "type": "image",
+      "maxLength": 500,
+      "default": "",
+      "help": "Optional https URL or / site path for the footer logo. Uses Logo text if empty."
+    },
+    {
+      "key": "theme.colors.primary",
+      "label": "Brand primary colour",
+      "group": "theme",
+      "type": "color",
+      "maxLength": 16,
+      "default": "#d9525a",
+      "help": "Your brand accent. Controls buttons, badges, links, and section accents."
+    },
+    {
+      "key": "details.meta.showConceptNotice",
+      "label": "Show concept notice",
+      "group": "meta",
+      "type": "boolean",
+      "default": true,
+      "help": "Show the slim concept notice line at the very bottom of the page."
+    },
+    {
+      "key": "details.meta.conceptNotice",
+      "label": "Concept notice text",
+      "group": "meta",
+      "type": "text",
+      "maxLength": 300,
+      "default": "Concept website preview prepared for illustration. Text, images, and contact details can be customised before launch.",
+      "help": "Single-line note displayed at the bottom of the page when enabled."
+    }
+  ],
+  "lists": [
+    {
+      "key": "details.ticker.items",
+      "label": "Scrolling service labels",
+      "group": "ticker",
+      "itemType": "text",
+      "maxItems": 24,
+      "maxLength": 200,
+      "default": [
+        "Core Service One",
+        "Core Service Two",
+        "Core Service Three",
+        "Core Service Four",
+        "Core Service Five",
+        "Core Service Six"
+      ],
+      "help": "Short items scrolling below the hero. Leave empty to hide the band."
+    },
+    {
+      "key": "details.about.cards",
+      "label": "Highlight cards (up to 4)",
+      "group": "about",
+      "itemType": "object",
+      "maxItems": 4,
       "fields": [
         {
-          "key": "details.meta.showConceptNotice",
-          "label": "Show concept notice",
-          "type": "boolean",
-          "default": true,
-          "help": "Show the slim concept notice line at the very bottom of the page."
+          "key": "title",
+          "label": "Card title",
+          "type": "text",
+          "maxLength": 80
         },
         {
-          "key": "details.meta.conceptNotice",
-          "label": "Concept notice text",
+          "key": "description",
+          "label": "Card description",
           "type": "text",
-          "maxLength": 300,
-          "default": "Concept website preview prepared for illustration. Text, images, and contact details can be customised before launch.",
-          "help": "Single-line note displayed at the bottom of the page when enabled."
+          "maxLength": 240
         }
-      ]
+      ],
+      "default": [
+        {
+          "title": "Dedicated Team",
+          "description": "Consistent workmanship from start to finish."
+        },
+        {
+          "title": "Home And Commercial",
+          "description": "Tailored solutions for projects of every scale."
+        },
+        {
+          "title": "Reliable Scheduling",
+          "description": "Clear timeframes and punctual attendance."
+        },
+        {
+          "title": "Quality Materials",
+          "description": "Trusted products chosen for lasting results."
+        }
+      ],
+      "help": "Up to 4 highlight cards shown next to the collage. Empty cards are hidden."
+    },
+    {
+      "key": "details.builtToLast.stats",
+      "label": "Stats row (up to 3)",
+      "group": "builtToLast",
+      "itemType": "object",
+      "maxItems": 3,
+      "fields": [
+        {
+          "key": "value",
+          "label": "Value",
+          "type": "text",
+          "maxLength": 24
+        },
+        {
+          "key": "label",
+          "label": "Label",
+          "type": "text",
+          "maxLength": 80
+        }
+      ],
+      "default": [
+        {
+          "value": "10+",
+          "label": "Years Experience"
+        },
+        {
+          "value": "350+",
+          "label": "Projects Completed"
+        },
+        {
+          "value": "24/7",
+          "label": "Emergency Cover"
+        }
+      ],
+      "help": "Optional 3-slot statistics row along the bottom. Leave empty to hide stats."
+    },
+    {
+      "key": "details.whatWeDo.services",
+      "label": "Services list",
+      "group": "whatWeDo",
+      "itemType": "text",
+      "maxItems": 16,
+      "maxLength": 200,
+      "default": [
+        "Service Option One",
+        "Service Option Two",
+        "Service Option Three",
+        "Featured Service",
+        "Service Option Five",
+        "Service Option Six"
+      ],
+      "help": "List of services displayed in the center column and quote form dropdown."
+    },
+    {
+      "key": "details.process.cards",
+      "label": "Process steps (up to 3)",
+      "group": "process",
+      "itemType": "object",
+      "maxItems": 3,
+      "fields": [
+        {
+          "key": "title",
+          "label": "Step title",
+          "type": "text",
+          "maxLength": 80
+        },
+        {
+          "key": "description",
+          "label": "Step description",
+          "type": "text",
+          "maxLength": 300
+        },
+        {
+          "key": "image",
+          "label": "Step image",
+          "type": "image",
+          "maxLength": 500
+        },
+        {
+          "key": "imageAlt",
+          "label": "Step image alt text",
+          "type": "text",
+          "maxLength": 200
+        }
+      ],
+      "default": [
+        {
+          "title": "Survey & Assessment",
+          "description": "Initial inspection so we understand your requirements clearly before quoting.",
+          "image": "/gallery/shower-first-fix.jpg",
+          "imageAlt": "Initial site inspection and plumbing first fix"
+        },
+        {
+          "title": "Clear Quote & Plan",
+          "description": "Straightforward scope and fair pricing, scheduled around your timeframe.",
+          "image": "/gallery/copper-fittings.jpg",
+          "imageAlt": "Copper plumbing fittings prepared for installation"
+        },
+        {
+          "title": "Careful Installation",
+          "description": "Neat workmanship from start to finish, tested thoroughly and left clean.",
+          "image": "/gallery/pipe-risers.jpg",
+          "imageAlt": "Completed copper pipework risers installation"
+        }
+      ],
+      "help": "3 cards showing how a project progresses from assessment to completion."
+    },
+    {
+      "key": "details.reviews.items",
+      "label": "Client testimonials",
+      "group": "reviews",
+      "itemType": "object",
+      "maxItems": 30,
+      "fields": [
+        {
+          "key": "author",
+          "label": "Author name",
+          "type": "text",
+          "maxLength": 80
+        },
+        {
+          "key": "quote",
+          "label": "Quote",
+          "type": "textarea",
+          "maxLength": 600
+        },
+        {
+          "key": "rating",
+          "label": "Star rating (1-5 optional)",
+          "type": "number",
+          "min": 1,
+          "max": 5
+        }
+      ],
+      "default": [
+        {
+          "author": "Sarah M.",
+          "quote": "Prompt response when our heating stopped working. Diagnosed cleanly, explained everything clearly, and left the room spotless.",
+          "rating": 5
+        },
+        {
+          "author": "David K.",
+          "quote": "Neat pipework and a very tidy boiler upgrade from start to finish. Arrived right on time and kept to the agreed quote.",
+          "rating": 5
+        },
+        {
+          "author": "Claire O.",
+          "quote": "Clear communication throughout our bathroom renovation and underfloor heating install. Very pleased with the finish.",
+          "rating": 5
+        },
+        {
+          "author": "Mark B.",
+          "quote": "Dependable team who located and repaired a hidden leak with minimal disruption. Fair pricing and quality workmanship.",
+          "rating": 5
+        }
+      ],
+      "help": "Customer testimonials. Leave empty to hide testimonials."
+    },
+    {
+      "key": "details.certifications",
+      "label": "Certification labels",
+      "group": "certifications",
+      "itemType": "text",
+      "maxItems": 16,
+      "maxLength": 200,
+      "default": [
+        "Certification badge",
+        "Certification badge",
+        "Certification badge"
+      ],
+      "help": "Optional registration or certification chips under reviews. Leave empty to hide."
+    },
+    {
+      "key": "details.ourWork.galleryImages",
+      "label": "Gallery images",
+      "group": "ourWork",
+      "itemType": "object",
+      "maxItems": 60,
+      "fields": [
+        {
+          "key": "src",
+          "label": "Image URL or path",
+          "type": "image",
+          "maxLength": 500
+        },
+        {
+          "key": "alt",
+          "label": "Alt text",
+          "type": "text",
+          "maxLength": 200
+        }
+      ],
+      "default": [
+        {
+          "src": "/gallery/bathroom-01-featured.jpg",
+          "alt": "Walk-in glass shower and tiled bathroom installation"
+        },
+        {
+          "src": "/gallery/boilers-01-featured.jpg",
+          "alt": "Wall-hung condensing boiler with copper pipework"
+        },
+        {
+          "src": "/gallery/boiler-plant-room.jpg",
+          "alt": "Boiler system with expansion vessel and heating manifolds"
+        },
+        {
+          "src": "/gallery/manifold-ufh.jpg",
+          "alt": "Stainless steel underfloor heating manifold"
+        },
+        {
+          "src": "/gallery/heatpump-garden.jpg",
+          "alt": "Outdoor air-to-water heat pump unit"
+        },
+        {
+          "src": "/gallery/heatpump-mitsubishi.jpg",
+          "alt": "Wall-mounted air-source heat pump condenser"
+        },
+        {
+          "src": "/gallery/pipework-soldering.jpg",
+          "alt": "Precision copper pipe brazing and jointing"
+        },
+        {
+          "src": "/gallery/manifold-framing.jpg",
+          "alt": "First-fix underfloor heating pipework manifold"
+        },
+        {
+          "src": "/gallery/boilers-02-featured.jpg",
+          "alt": "Commercial boiler and stainless flue pipework"
+        },
+        {
+          "src": "/gallery/bathroom-02.jpg",
+          "alt": "Tiled marble bathroom vanity and shower enclosure"
+        },
+        {
+          "src": "/gallery/heatpump-ecodan.jpg",
+          "alt": "Outdoor heat pump fan condenser close-up"
+        },
+        {
+          "src": "/gallery/heatpump-nibe.jpg",
+          "alt": "High-efficiency air-source heat pump unit"
+        },
+        {
+          "src": "/gallery/shower-first-fix.jpg",
+          "alt": "Tiled shower enclosure and recessed niche first fix"
+        },
+        {
+          "src": "/gallery/copper-fittings.jpg",
+          "alt": "Copper reducing tees and plumbing fittings"
+        },
+        {
+          "src": "/gallery/pipe-risers.jpg",
+          "alt": "Twin vertical copper pipe risers through masonry"
+        }
+      ],
+      "help": "Photos displayed in the homepage bento grid (first 8) and full gallery."
+    },
+    {
+      "key": "details.faq.items",
+      "label": "FAQ items",
+      "group": "faq",
+      "itemType": "object",
+      "maxItems": 20,
+      "fields": [
+        {
+          "key": "question",
+          "label": "Question",
+          "type": "text",
+          "maxLength": 200
+        },
+        {
+          "key": "answer",
+          "label": "Answer",
+          "type": "textarea",
+          "maxLength": 1000
+        }
+      ],
+      "default": [
+        {
+          "question": "How do I request a quotation?",
+          "answer": "Send us your details through the quote form or give us a call, and we will follow up with a clear estimate."
+        },
+        {
+          "question": "Which areas do you cover?",
+          "answer": "We serve local homes and commercial properties across the surrounding region."
+        },
+        {
+          "question": "What types of work do you handle?",
+          "answer": "We handle installations, routine servicing, diagnostics, and full upgrades tailored to your property."
+        },
+        {
+          "question": "Do you work on both residential and commercial sites?",
+          "answer": "Yes. Our team supports homeowners as well as commercial and industrial clients."
+        }
+      ],
+      "help": "Expandable question and answer items."
     }
   ]
 }
