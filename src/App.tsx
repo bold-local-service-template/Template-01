@@ -648,6 +648,10 @@ export default function App() {
 
   const hasGalleryImages = details.ourWork.galleryImages.some((img) => img.src.trim() !== '');
   const showOurWorksLink = hasGalleryImages;
+  const showReviewsLink =
+    details.reviews.items.some((item) => item.author.trim() && item.quote.trim()) ||
+    Boolean(details.reviews.ratingScore.trim() || details.reviews.ratingCaption.trim()) ||
+    details.certifications.some((label) => label.trim());
 
   const closingHighlight = details.footer.closingHighlight.trim() || 'services';
   const closingWords = closingHighlight.split(/\s+/).filter(Boolean);
@@ -1138,7 +1142,7 @@ export default function App() {
                       Our Works
                     </a>
                   )}
-                  <a href="#reviews">Reviews</a>
+                  {showReviewsLink && <a href="#reviews">Reviews</a>}
                   <a href="#contact">Contact</a>
                 </div>
                 <span className="foot-copy">
