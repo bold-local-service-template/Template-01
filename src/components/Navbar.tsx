@@ -39,9 +39,17 @@ export const Navbar: React.FC<NavbarProps> = ({
   const effectiveBusinessName = details.businessName.trim() || 'Your business name';
   const brandLabel = details.logoText.trim() || effectiveBusinessName;
   const hasGalleryImages = details.ourWork.galleryImages.some((img) => img.src.trim() !== '');
-  const visibleLinks = !hasGalleryImages
-    ? NAV_LINKS.filter((link) => link.route !== 'our-works')
-    : NAV_LINKS;
+  const hasReviewsContent =
+    details.reviews.items.some((item) => item.author.trim() && item.quote.trim()) ||
+    Boolean(details.reviews.ratingScore.trim() || details.reviews.ratingCaption.trim()) ||
+    details.certifications.some((label) => label.trim());
+
+  // Keep navigation aligned with sections that ReviewsSection actually renders.
+  const visibleLinks = NAV_LINKS.filter((link) => {
+    if (link.route === 'our-works' && !hasGalleryImages) return false;
+    if (link.label === 'Reviews' && !hasReviewsContent) return false;
+    return true;
+  });
 
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
